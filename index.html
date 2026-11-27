@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yoru Garage — mechanika, kustomizacja i detailing (projekt pokazowy)</title>
+  <meta name="description" content="Pokazowa strona fikcyjnego warsztatu Yoru Garage: mechanika, kustomizacja i detailing aut. Projekt portfolio.">
+  <meta name="theme-color" content="#07060d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Unbounded:wght@500;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#tresc">Przejdź do treści</a>
+  <div class="demo-bar" data-demo-bar>Projekt pokazowy · firma fikcyjna</div>
+
+  <header class="site-nav" data-nav>
+    <a class="logo" href="#start" aria-label="Yoru Garage — początek strony">YORU<span aria-hidden="true">/</span>GARAGE</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" data-nav-toggle>
+      <span class="nav-toggle__bars" aria-hidden="true"></span><span class="sr-only">Menu</span>
+    </button>
+    <nav id="menu" class="nav-menu" aria-label="Główna">
+      <a href="#uslugi">Usługi</a>
+      <a href="#proces">Jak pracujemy</a>
+      <a href="#zasady">Zasady</a>
+      <a href="#kontakt">Kontakt</a>
+      <a class="nav-menu__cta" href="#wizyta">Umów wizytę</a>
+    </nav>
+  </header>
+
+  <main id="tresc">
+    <section id="start" class="hero" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <svg class="hero__kanji" viewBox="0 0 200 200"><text x="100" y="172" text-anchor="middle">夜</text></svg>
+        <div class="hero__floor"><div class="hero__grid"></div></div>
+      </div>
+
+      <div class="hero__stage" aria-hidden="true">
+        <svg class="car" data-car viewBox="0 0 480 170">
+          <g class="car__lines">
+            <path class="car-body" pathLength="1" d="M30 134 L22 120 C20 110 26 103 40 100 L92 94 C120 74 160 60 210 56 C250 53 285 56 308 66 L350 88 C390 92 430 98 448 106 C458 110 462 118 460 126 L456 134 L404 134 A32 32 0 0 0 340 134 L150 134 A32 32 0 0 0 86 134 Z"/>
+            <path class="car-window" pathLength="1" d="M128 94 C150 76 185 66 220 64 C255 62 282 66 300 74 L330 90 Z M236 64 L240 92"/>
+            <path class="car-spoiler" pathLength="1" d="M40 100 L32 84 L88 84 L94 94"/>
+            <path class="car-line" pathLength="1" d="M60 114 C160 106 300 104 440 112"/>
+            <circle class="car-wheel" pathLength="1" cx="118" cy="134" r="24"/>
+            <circle class="car-wheel" pathLength="1" cx="372" cy="134" r="24"/>
+            <path class="car-light" pathLength="1" d="M436 103 L456 112"/>
+          </g>
+        </svg>
+        <svg class="car car--reflection" viewBox="0 0 480 170">
+          <g class="car__lines">
+            <path class="car-body" d="M30 134 L22 120 C20 110 26 103 40 100 L92 94 C120 74 160 60 210 56 C250 53 285 56 308 66 L350 88 C390 92 430 98 448 106 C458 110 462 118 460 126 L456 134 L404 134 A32 32 0 0 0 340 134 L150 134 A32 32 0 0 0 86 134 Z"/>
+            <circle class="car-wheel" cx="118" cy="134" r="24"/>
+            <circle class="car-wheel" cx="372" cy="134" r="24"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero__content">
+        <p class="eyebrow">Nocny warsztat dla pasjonatów</p>
+        <h1 id="hero-title" class="hero__title"><span style="--i:0">Naprawa.</span> <span style="--i:1">Tuning.</span> <span class="accent" style="--i:2">Blask.</span></h1>
+        <p class="hero__lead">Mechanika, kustomizacja i detailing w jednym garażu. Naprawimy, przerobimy i wypolerujemy Twoje auto — bo sami żyjemy motoryzacją.</p>
+        <div class="hero__actions">
+          <a class="cta" href="#wizyta">Umów wizytę <span aria-hidden="true">→</span></a>
+          <a class="link-ghost" href="#uslugi">Co robimy</a>
+        </div>
+      </div>
+    </section>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Mechanika</span><i>✦</i><span class="outline">Kustomizacja</span><i>✦</i><span>Detailing</span><i>✦</i>
+        <span>Mechanika</span><i>✦</i><span class="outline">Kustomizacja</span><i>✦</i><span>Detailing</span><i>✦</i>
+      </div>
+    </div>
+
+    <section id="uslugi" class="section" aria-labelledby="uslugi-title">
+      <header class="section__head reveal">
+        <p class="eyebrow">Co robimy</p>
+        <h2 id="uslugi-title" class="section__title">Jeden garaż. <span class="accent">Trzy pasje.</span></h2>
+        <p class="section__lead">Nie musisz wozić auta po trzech warsztatach. Mechanik, tuner i detailer pracują tu przy jednym stole i rozmawiają ze sobą.</p>
+      </header>
+
+      <div class="services">
+        <article class="service reveal" style="--i:0">
+          <div class="service__media">
+            <img src="https://images.unsplash.com/photo-1756575527484-2839c593ed84?w=800&h=500&fit=crop&auto=format&q=70"
+                 srcset="https://images.unsplash.com/photo-1756575527484-2839c593ed84?w=480&h=300&fit=crop&auto=format&q=70 480w,
+                         https://images.unsplash.com/photo-1756575527484-2839c593ed84?w=800&h=500&fit=crop&auto=format&q=70 800w,
+                         https://images.unsplash.com/photo-1756575527484-2839c593ed84?w=1200&h=750&fit=crop&auto=format&q=70 1200w"
+                 sizes="(min-width: 960px) 30vw, 100vw"
+                 width="800" height="500" loading="lazy" decoding="async"
+                 alt="Mechanik przy samochodach w przyciemnionym warsztacie">
+          </div>
+          <div class="service__body">
+            <span class="service__tag">01 / naprawa</span>
+            <h3>Mechanika</h3>
+            <p>Od diagnozy po jazdę próbną. Naprawiamy porządnie, a nie „żeby dojechało”.</p>
+            <ul>
+              <li>Diagnostyka komputerowa i jazda próbna</li>
+              <li>Rozrząd, sprzęgło, zawieszenie, hamulce</li>
+              <li>Serwis olejowy z filtrami i płynami</li>
+              <li>Przegląd auta przed zakupem</li>
+              <li>Przygotowanie auta na tor i zlot</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="service reveal" style="--i:1">
+          <div class="service__media">
+            <img src="https://images.unsplash.com/photo-1787820717429-6733cb91004a?w=800&h=500&fit=crop&auto=format&q=70"
+                 srcset="https://images.unsplash.com/photo-1787820717429-6733cb91004a?w=480&h=300&fit=crop&auto=format&q=70 480w,
+                         https://images.unsplash.com/photo-1787820717429-6733cb91004a?w=800&h=500&fit=crop&auto=format&q=70 800w,
+                         https://images.unsplash.com/photo-1787820717429-6733cb91004a?w=1200&h=750&fit=crop&auto=format&q=70 1200w"
+                 sizes="(min-width: 960px) 30vw, 100vw"
+                 width="800" height="500" loading="lazy" decoding="async"
+                 alt="Sportowe auto w ciemnym garażu oświetlone czerwonym i niebieskim światłem">
+          </div>
+          <div class="service__body">
+            <span class="service__tag">02 / charakter</span>
+            <h3>Kustomizacja</h3>
+            <p>Robimy auto, które wygląda i jedzie tak, jak je sobie wymyśliłeś, z głową i zgodnie z przepisami.</p>
+            <ul>
+              <li>Zawieszenie gwintowane i geometria</li>
+              <li>Felgi, opony i dystanse</li>
+              <li>Spoilery, body kity, oklejanie folią</li>
+              <li>Oświetlenie wnętrza i podwozia</li>
+              <li>Wydech i dolot z homologacją</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="service reveal" style="--i:2">
+          <div class="service__media">
+            <img src="https://images.unsplash.com/photo-1708805282683-50a060eba80f?w=800&h=500&fit=crop&auto=format&q=70"
+                 srcset="https://images.unsplash.com/photo-1708805282683-50a060eba80f?w=480&h=300&fit=crop&auto=format&q=70 480w,
+                         https://images.unsplash.com/photo-1708805282683-50a060eba80f?w=800&h=500&fit=crop&auto=format&q=70 800w,
+                         https://images.unsplash.com/photo-1708805282683-50a060eba80f?w=1200&h=750&fit=crop&auto=format&q=70 1200w"
+                 sizes="(min-width: 960px) 30vw, 100vw"
+                 width="800" height="500" loading="lazy" decoding="async"
+                 alt="Dłoń w czarnej rękawicy czyści oponę miękką szczotką">
+          </div>
+          <div class="service__body">
+            <span class="service__tag">03 / blask</span>
+            <h3>Detailing</h3>
+            <p>Lakier jak lustro i wnętrze jak z salonu. Pracujemy cierpliwie, krok po kroku.</p>
+            <ul>
+              <li>Mycie detailingowe i dekontaminacja lakieru</li>
+              <li>Wieloetapowa korekta lakieru</li>
+              <li>Powłoki ceramiczne i woski</li>
+              <li>Pranie i odświeżanie wnętrza</li>
+              <li>Felgi, komora silnika, szyby</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="proces" class="section" aria-labelledby="proces-title">
+      <header class="section__head reveal">
+        <p class="eyebrow">Jak pracujemy</p>
+        <h2 id="proces-title" class="section__title">Od telefonu <span class="accent">do kluczyków.</span></h2>
+      </header>
+      <ol class="steps">
+        <li class="step reveal" style="--i:0">
+          <span class="step__dot" aria-hidden="true"></span>
+          <h3>Zgłoszenie</h3>
+          <p>Wypełniasz konfigurator albo dzwonisz. Oddzwaniamy i dopytujemy o auto.</p>
+        </li>
+        <li class="step reveal" style="--i:1">
+          <span class="step__dot" aria-hidden="true"></span>
+          <h3>Oględziny i wycena</h3>
+          <p>Oglądamy auto na żywo. Mówimy, co warto zrobić, a co odpuścić. Wycenę dostajesz przed startem.</p>
+        </li>
+        <li class="step reveal" style="--i:2">
+          <span class="step__dot" aria-hidden="true"></span>
+          <h3>Robota</h3>
+          <p>Pracujemy etapami i wysyłamy zdjęcia postępów. Żadnych niespodzianek na rachunku.</p>
+        </li>
+        <li class="step reveal" style="--i:3">
+          <span class="step__dot" aria-hidden="true"></span>
+          <h3>Odbiór</h3>
+          <p>Pokazujemy, co zostało zrobione, i podpowiadamy, jak o to dbać.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="zasady" class="section" aria-labelledby="zasady-title">
+      <header class="section__head reveal">
+        <p class="eyebrow">Nasze zasady</p>
+        <h2 id="zasady-title" class="section__title">Od pasjonatów <span class="accent">dla pasjonatów.</span></h2>
+        <p class="section__lead">Tego się trzymamy przy każdym aucie.</p>
+      </header>
+      <div class="principles">
+        <div class="principle reveal" style="--i:0">
+          <h3>Najpierw wycena, potem klucz</h3>
+          <p>Niczego nie ruszamy, dopóki nie zgodzisz się na koszt.</p>
+        </div>
+        <div class="principle reveal" style="--i:1">
+          <h3>Zdjęcia z każdego etapu</h3>
+          <p>Widzisz swoje auto, nawet jeśli nie możesz do nas wpaść.</p>
+        </div>
+        <div class="principle reveal" style="--i:2">
+          <h3>Umiemy powiedzieć „nie”</h3>
+          <p>Jeśli przeróbka zaszkodzi autu albo łamie przepisy, odradzimy ją.</p>
+        </div>
+        <div class="principle reveal" style="--i:3">
+          <h3>Auto, nie numerek</h3>
+          <p>Bierzemy tylko tyle zleceń, ile zrobimy porządnie.</p>
+        </div>
+      </div>
+    </section>
+    <section id="wizyta" class="section" aria-labelledby="wizyta-title">
+      <header class="section__head reveal">
+        <p class="eyebrow">Umów wizytę</p>
+        <h2 id="wizyta-title" class="section__title">Trzy kroki <span class="accent">do garażu.</span></h2>
+        <p class="section__lead">Powiedz, co i w jakim aucie mamy zrobić. Cennika z sufitu nie ma: wycenę dostajesz po oględzinach.</p>
+      </header>
+
+      <div class="booking reveal">
+        <div class="progress" data-progress role="progressbar" aria-label="Postęp rezerwacji" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-valuetext="Krok 1 z 3" style="--step:1">
+          <ol class="progress__steps" aria-hidden="true">
+            <li>Usługa</li><li>Auto</li><li>Termin</li>
+          </ol>
+          <span class="progress__bar"></span>
+        </div>
+
+        <form id="booking" class="booking__form" novalidate>
+          <fieldset data-step="1">
+            <legend tabindex="-1">Co robimy z Twoim autem?</legend>
+            <p class="hint">Możesz zaznaczyć kilka.</p>
+            <div class="tiles" role="group" aria-describedby="err-services">
+              <label class="tile">
+                <input type="checkbox" name="services" value="Mechanika">
+                <span class="tile__box"><span class="tile__title">Mechanika</span><span class="tile__desc">naprawa, serwis, diagnoza</span></span>
+              </label>
+              <label class="tile">
+                <input type="checkbox" name="services" value="Kustomizacja">
+                <span class="tile__box"><span class="tile__title">Kustomizacja</span><span class="tile__desc">zawieszenie, felgi, wygląd</span></span>
+              </label>
+              <label class="tile">
+                <input type="checkbox" name="services" value="Detailing">
+                <span class="tile__box"><span class="tile__title">Detailing</span><span class="tile__desc">lakier, powłoki, wnętrze</span></span>
+              </label>
+            </div>
+            <p class="field-error" id="err-services" aria-live="polite"></p>
+            <div class="booking__nav">
+              <button type="button" class="btn btn--primary" data-next>Dalej <span aria-hidden="true">→</span></button>
+            </div>
+          </fieldset>
+
+          <fieldset data-step="2" hidden>
+            <legend tabindex="-1">Jakie to auto?</legend>
+            <div class="field">
+              <label for="f-make">Marka i model</label>
+              <input id="f-make" name="make" type="text" autocomplete="off" placeholder="Toyota Supra" aria-describedby="err-make">
+              <p class="field-error" id="err-make" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-year">Rok produkcji <span class="opt">(opcjonalnie)</span></label>
+              <input id="f-year" name="year" type="text" inputmode="numeric" maxlength="4" placeholder="1998" aria-describedby="err-year">
+              <p class="field-error" id="err-year" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-notes">Co chcesz zrobić? <span class="opt">(opcjonalnie)</span></label>
+              <textarea id="f-notes" name="notes" rows="3" placeholder="Stuki z przodu, a przy okazji korekta lakieru."></textarea>
+            </div>
+            <div class="booking__nav">
+              <button type="button" class="btn btn--ghost" data-prev><span aria-hidden="true">←</span> Wstecz</button>
+              <button type="button" class="btn btn--primary" data-next>Dalej <span aria-hidden="true">→</span></button>
+            </div>
+          </fieldset>
+
+          <fieldset data-step="3" hidden>
+            <legend tabindex="-1">Kiedy i jak się skontaktować?</legend>
+            <div class="field">
+              <label for="f-date">Preferowany dzień</label>
+              <input id="f-date" name="date" type="date" aria-describedby="err-date">
+              <p class="field-error" id="err-date" aria-live="polite"></p>
+            </div>
+            <fieldset class="field slots">
+              <legend class="field__legend">Pora dnia</legend>
+              <div class="slots__row" aria-describedby="err-slot">
+                <label class="chip"><input type="radio" name="slot" value="rano"><span>Rano</span></label>
+                <label class="chip"><input type="radio" name="slot" value="popołudnie"><span>Popołudnie</span></label>
+                <label class="chip"><input type="radio" name="slot" value="wieczór"><span>Wieczór</span></label>
+              </div>
+              <p class="field-error" id="err-slot" aria-live="polite"></p>
+            </fieldset>
+            <div class="field">
+              <label for="f-name">Imię</label>
+              <input id="f-name" name="name" type="text" autocomplete="given-name" aria-describedby="err-name">
+              <p class="field-error" id="err-name" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-contact">Telefon lub e-mail</label>
+              <input id="f-contact" name="contact" type="text" autocomplete="off" placeholder="600 000 000" aria-describedby="err-contact">
+              <p class="field-error" id="err-contact" aria-live="polite"></p>
+            </div>
+            <div class="booking__nav">
+              <button type="button" class="btn btn--ghost" data-prev><span aria-hidden="true">←</span> Wstecz</button>
+              <button type="submit" class="btn btn--primary">Zarezerwuj termin</button>
+            </div>
+          </fieldset>
+        </form>
+
+        <div id="ticket" class="ticket" tabindex="-1" hidden aria-labelledby="ticket-title">
+          <div class="ticket__head">
+            <p class="ticket__brand">YORU<span>/</span>GARAGE</p>
+            <p class="ticket__no">Zlecenie <strong data-ticket-number>YG-0000</strong></p>
+          </div>
+          <h3 id="ticket-title" class="ticket__title">Karta zlecenia</h3>
+          <dl class="ticket__list">
+            <div><dt>Usługi</dt><dd data-ticket-services></dd></div>
+            <div><dt>Auto</dt><dd data-ticket-car></dd></div>
+            <div><dt>Uwagi</dt><dd data-ticket-notes></dd></div>
+            <div><dt>Termin</dt><dd data-ticket-when></dd></div>
+            <div><dt>Kontakt</dt><dd data-ticket-who></dd></div>
+            <div><dt>Data</dt><dd data-ticket-issued></dd></div>
+          </dl>
+          <div class="ticket__barcode" aria-hidden="true"></div>
+          <p class="ticket__note"><strong>To projekt pokazowy — nic nie zostało wysłane ani zapisane.</strong> W prawdziwym warsztacie w tym miejscu przyszłoby potwierdzenie terminu.</p>
+          <button type="button" class="btn btn--ghost" data-restart>Zacznij od nowa</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontakt" class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a class="logo" href="#start">YORU<span aria-hidden="true">/</span>GARAGE</a>
+        <p>Mechanika, kustomizacja i detailing. Nocny warsztat od pasjonatów dla pasjonatów.</p>
+      </div>
+      <div class="footer__col">
+        <h2 class="footer__title">Godziny</h2>
+        <p>pn–pt 12:00–22:00<br>sob 10:00–16:00</p>
+      </div>
+      <div class="footer__col">
+        <h2 class="footer__title">Kontakt</h2>
+        <p>ul. Neonowa 8, Miasto Przykładowe <span class="fake">(adres fikcyjny)</span><br>
+           +48 000 000 000 <span class="fake">(numer fikcyjny)</span></p>
+        <a class="cta cta--small" href="#wizyta">Umów wizytę <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="footer__meta">
+      <p><strong>Projekt portfolio — [Twoje imię / link].</strong> Yoru Garage to firma fikcyjna. Strona nie zbiera ani nie wysyła żadnych danych.</p>
+      <p>Zdjęcia (licencja Unsplash):
+        <a href="https://unsplash.com/photos/WbKt-WmdMf8" rel="noopener">Lorenzo Fustaino</a>,
+        <a href="https://unsplash.com/photos/rcjqo9pYMOY" rel="noopener">Zoshua Colah</a>,
+        <a href="https://unsplash.com/photos/8k_T1EwTySs" rel="noopener">Zac Nielson</a>.
+        Fonty: Unbounded, Inter (Google Fonts).</p>
+    </div>
+  </footer>
+
+  <a class="sticky-cta" href="#wizyta" aria-hidden="true" tabindex="-1">Umów wizytę <span>→</span></a>
+</body>
+</html>

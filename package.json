@@ -1,0 +1,15 @@
+{
+  "name": "yoru-garage-demo",
+  "version": "1.0.0",
+  "description": "Pokazowa strona fikcyjnego warsztatu Yoru Garage (projekt portfolio)",
+  "scripts": {
+    "test": "playwright test --grep-invert @shots",
+    "shots": "playwright test --grep @shots"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1"
+  },
+  "private": true
+}

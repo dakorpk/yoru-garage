@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 kierunki wizualne — szkice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Bodoni+Moda:ital,opsz,wght@1,6..96,500;1,6..96,800&family=Anton&family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#1c1c21;color:#eee;font-family:Inter,system-ui,sans-serif;padding:32px 16px 64px}
+  header.top{max-width:1180px;margin:0 auto 28px}
+  header.top h1{font-size:22px;font-weight:600}
+  header.top p{color:#a9a9b3;margin-top:6px;font-size:15px}
+  .row{display:flex;flex-wrap:wrap;gap:32px;justify-content:center}
+  .col{width:360px}
+  .phone{width:360px;height:720px;border-radius:36px;overflow:hidden;position:relative;border:8px solid #000;box-shadow:0 20px 60px #0008}
+  .demo{position:absolute;top:0;left:0;right:0;z-index:5;font:600 10px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:7px 0}
+  .nav{position:absolute;top:34px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;z-index:4}
+  .burger{width:26px;height:14px;border-top:2px solid currentColor;border-bottom:2px solid currentColor}
+  .hero{position:absolute;left:20px;right:20px;bottom:28px;z-index:4}
+  .cta{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:15px 22px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .25s,box-shadow .25s}
+  .cta:hover{transform:translateY(-2px)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .chips span{font-size:11px;padding:6px 10px;border:1px solid currentColor;border-radius:99px;opacity:.85}
+  .car{position:absolute;left:-10px;right:-10px;top:190px;z-index:3}
+  .car path,.car circle{fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s cubic-bezier(.6,.05,.2,1) .4s forwards}
+  .draw.d2{animation-delay:1.4s;animation-duration:1.2s}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .meta{margin-top:18px}
+  .meta h2{font-size:18px}
+  .meta .tag{color:#a9a9b3;font-size:13px;margin-top:2px}
+  .sw{display:flex;gap:6px;margin:12px 0}
+  .sw i{width:34px;height:34px;border-radius:8px;border:1px solid #ffffff22}
+  .meta ul{font-size:14px;color:#cfcfd6;line-height:1.55;padding-left:18px}
+  .meta b{color:#fff}
+
+  /* 1 — Yoru Garage */
+  .p1{background:#07060d;color:#f4f1ff}
+  .p1 .demo{background:#ff2d95;color:#07060d}
+  .p1 .logo{font:800 15px Unbounded;letter-spacing:.04em}
+  .p1 .logo em{color:#ff2d95;font-style:normal}
+  .p1 .kanji{position:absolute;right:-30px;top:70px;font:800 300px/1 'Noto Sans JP',sans-serif;color:transparent;-webkit-text-stroke:1.5px #22e4ff55;z-index:1}
+  .p1 .grid{position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(transparent 0 0),repeating-linear-gradient(90deg,#22e4ff18 0 1px,transparent 1px 40px),repeating-linear-gradient(0deg,#22e4ff18 0 1px,transparent 1px 40px);transform:perspective(300px) rotateX(55deg);transform-origin:bottom;z-index:0;mask-image:linear-gradient(transparent,#000)}
+  .p1 .car path,.p1 .car circle{stroke:#ff2d95;stroke-width:2.2;filter:drop-shadow(0 0 4px #ff2d95) drop-shadow(0 0 14px #ff2d95)}
+  .p1 .car .win{stroke:#22e4ff;filter:drop-shadow(0 0 4px #22e4ff) drop-shadow(0 0 12px #22e4ff)}
+  .p1 .refl{top:315px;transform:scaleY(-1);opacity:.25;filter:blur(2px)}
+  .p1 .car:not(.refl){animation:flick 5s 3s infinite}
+  @keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.35}95%{opacity:1}96%{opacity:.5}}
+  .p1 h3{font:800 34px/1.02 Unbounded;text-transform:uppercase}
+  .p1 h3 em{font-style:normal;color:#22e4ff}
+  .p1 .sub{margin-top:12px;color:#c9c3e6;font-size:15px;line-height:1.5}
+  .p1 .cta{background:#ff2d95;color:#07060d;border-radius:4px;box-shadow:0 0 0 #ff2d95}
+  .p1 .cta:hover{box-shadow:0 0 28px #ff2d95aa}
+  .p1 .chips{color:#22e4ff}
+
+  /* 2 — Officina Kurenai */
+  .p2{background:#0d0b0a;color:#f3ead8}
+  .p2 .demo{background:#f3ead8;color:#0d0b0a}
+  .p2 .logo{font:italic 800 20px 'Bodoni Moda';letter-spacing:.01em}
+  .p2 .logo span{font:700 9px 'JetBrains Mono';letter-spacing:.2em;display:block;color:#e10600;font-style:normal}
+  .p2 .streak{position:absolute;top:262px;left:-60%;width:60%;height:3px;background:linear-gradient(90deg,transparent,#e10600 70%,#fff);box-shadow:0 0 18px #e10600;z-index:3;animation:streak 1.6s cubic-bezier(.7,0,.2,1) .3s forwards}
+  @keyframes streak{to{left:110%}}
+  .p2 .car path,.p2 .car circle{stroke:#f3ead8;stroke-width:1.4}
+  .p2 .car .accent{stroke:#e10600;stroke-width:2.4}
+  .p2 .num{position:absolute;top:100px;left:20px;font:700 11px 'JetBrains Mono';letter-spacing:.2em;color:#e10600;z-index:4}
+  .p2 .rule{position:absolute;left:20px;right:20px;top:420px;border-top:1px solid #f3ead833;z-index:4}
+  .p2 h3{font:italic 500 46px/.98 'Bodoni Moda'}
+  .p2 h3 b{font-weight:800;color:#e10600}
+  .p2 .sub{margin-top:14px;color:#cfc4ad;font-size:15px;line-height:1.55}
+  .p2 .cta{background:#e10600;color:#fff;border-radius:0;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+  .p2 .cta:hover{box-shadow:6px 6px 0 #f3ead8}
+  .p2 .chips{color:#f3ead8}
+  .p2 .chips span{border-radius:0;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.1em}
+
+  /* 3 — Koi & Chrome */
+  .p3{background:#141313;color:#efe9df}
+  .p3::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='.09'/></svg>");z-index:1}
+  .p3 .demo{background:#ffb000;color:#141313}
+  .p3 .logo{font:22px Anton;letter-spacing:.03em;text-transform:uppercase}
+  .p3 .logo em{color:#ffb000;font-style:normal}
+  .p3 .sign{position:absolute;top:96px;left:0;right:0;text-align:center;z-index:4;font:44px/1 Anton;text-transform:uppercase;letter-spacing:.04em}
+  .p3 .sign small{display:block;font:700 11px 'JetBrains Mono';letter-spacing:.35em;margin-bottom:8px;color:#efe9df99}
+  .p3 .sign span{color:#3a2c10;animation:on .1s forwards}
+  .p3 .sign span:nth-child(2){animation-delay:.6s}.p3 .sign span:nth-child(3){animation-delay:.75s}.p3 .sign span:nth-child(4){animation-delay:1.2s}.p3 .sign span:nth-child(5){animation-delay:1.25s}.p3 .sign span:nth-child(6){animation-delay:1.6s}.p3 .sign span:nth-child(7){animation-delay:1.9s}.p3 .sign span:nth-child(8){animation-delay:2.1s}.p3 .sign span:nth-child(9){animation-delay:2.25s}
+  @keyframes on{0%{color:#3a2c10}40%{color:#ffb000;text-shadow:0 0 8px #ffb000,0 0 26px #ff7a00}60%{color:#3a2c10;text-shadow:none}100%{color:#ffb000;text-shadow:0 0 8px #ffb000,0 0 26px #ff7a00}}
+  .p3 .sign span{animation-duration:.35s}
+  .p3 .car{top:205px}
+  .p3 .car path,.p3 .car circle{stroke:#cfd3d6;stroke-width:2}
+  .p3 .car .accent{stroke:#ffb000}
+  .p3 h3{font:58px/.92 Anton;text-transform:uppercase}
+  .p3 h3 em{font-style:normal;color:#ffb000}
+  .p3 .sub{margin-top:12px;color:#c8c0b2;font-size:15px;line-height:1.5}
+  .p3 .cta{background:#ffb000;color:#141313;border-radius:2px;text-transform:uppercase;font-family:Anton;font-weight:400;font-size:18px;letter-spacing:.05em;border:2px solid #ffb000}
+  .p3 .cta:hover{background:transparent;color:#ffb000}
+  .p3 .chips{color:#ffb000}
+  .p3 .chips span{border-radius:2px;font-family:'JetBrains Mono';font-size:10px}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .draw{stroke-dashoffset:0}
+    .p2 .streak{display:none}
+    .p3 .sign span{color:#ffb000;text-shadow:0 0 8px #ffb000}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>3 kierunki wizualne: ekran startowy na telefonie</h1>
+  <p>Szkice do porównania nastroju, a nie gotowa strona. Odśwież stronę (F5), żeby jeszcze raz zobaczyć animację wejścia. Wszystkie nazwy firm są fikcyjne.</p>
+</header>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="body" viewBox="0 0 400 150">
+      <path pathLength="1" d="M14 112 L14 101 C16 95 24 91 42 89 L98 81 C124 68 152 55 192 51 C232 47 270 51 298 65 L332 81 C362 85 384 91 390 101 L392 112 L346 112 A26 26 0 0 0 294 112 L122 112 A26 26 0 0 0 70 112 Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="row">
+  <!-- 1 -->
+  <div class="col">
+    <div class="phone p1">
+      <div class="demo">Projekt pokazowy · firma fikcyjna</div>
+      <div class="nav"><div class="logo">YORU<em>/</em>GARAGE</div><div class="burger"></div></div>
+      <div class="kanji" aria-hidden="true">夜</div>
+      <div class="grid"></div>
+      <svg class="car" viewBox="0 0 400 150" aria-hidden="true">
+        <path class="draw" pathLength="1" d="M14 112 L14 101 C16 95 24 91 42 89 L98 81 C124 68 152 55 192 51 C232 47 270 51 298 65 L332 81 C362 85 384 91 390 101 L392 112 L346 112 A26 26 0 0 0 294 112 L122 112 A26 26 0 0 0 70 112 Z"/>
+        <path class="draw d2 win" pathLength="1" d="M150 72 C172 60 210 56 246 59 L284 74 Z"/>
+        <circle class="draw d2" pathLength="1" cx="96" cy="112" r="19"/><circle class="draw d2" pathLength="1" cx="320" cy="112" r="19"/>
+      </svg>
+      <svg class="car refl" viewBox="0 0 400 150" aria-hidden="true">
+        <path class="draw" pathLength="1" d="M14 112 L14 101 C16 95 24 91 42 89 L98 81 C124 68 152 55 192 51 C232 47 270 51 298 65 L332 81 C362 85 384 91 390 101 L392 112 L346 112 A26 26 0 0 0 294 112 L122 112 A26 26 0 0 0 70 112 Z"/>
+      </svg>
+      <div class="hero">
+        <h3>Naprawa.<br>Tuning.<br><em>Blask.</em></h3>
+        <p class="sub">Mechanika, kustomizacja i detailing w jednym garażu. Robimy to po godzinach, bo to kochamy.</p>
+        <a class="cta" href="#">Umów wizytę →</a>
+        <div class="chips"><span>Mechanika</span><span>Kustomizacja</span><span>Detailing</span></div>
+      </div>
+    </div>
+    <div class="meta">
+      <h2>1. Neon Tokio — „Yoru Garage”</h2>
+      <p class="tag">Prowadzi Japonia, nocny parking pod neonami</p>
+      <div class="sw"><i style="background:#07060d"></i><i style="background:#ff2d95"></i><i style="background:#22e4ff"></i><i style="background:#f4f1ff"></i></div>
+      <ul>
+        <li><b>Element startowy:</b> auto rysowane neonową linią, które odbija się w mokrym asfalcie i co jakiś czas mrugnie jak prawdziwa świetlówka.</li>
+        <li><b>Typografia:</b> szeroki, futurystyczny krój i duży znak 夜 („noc”) w tle.</li>
+        <li><b>Ryzyko:</b> najbliżej „cyberpunkowego” stereotypu, więc trzeba pilnować umiaru.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="col">
+    <div class="phone p2">
+      <div class="demo">Projekt pokazowy · firma fikcyjna</div>
+      <div class="nav"><div class="logo">Officina Kurenai<span>紅 · garage &amp; detailing</span></div><div class="burger"></div></div>
+      <div class="num">— PASJA, NIE TAŚMA</div>
+      <div class="streak"></div>
+      <svg class="car" viewBox="0 0 400 150" aria-hidden="true">
+        <path class="draw" pathLength="1" d="M14 112 L14 101 C16 95 24 91 42 89 L98 81 C124 68 152 55 192 51 C232 47 270 51 298 65 L332 81 C362 85 384 91 390 101 L392 112 L346 112 A26 26 0 0 0 294 112 L122 112 A26 26 0 0 0 70 112 Z"/>
+        <path class="draw d2 accent" pathLength="1" d="M60 96 C140 86 260 84 380 98"/>
+        <circle class="draw d2" pathLength="1" cx="96" cy="112" r="19"/><circle class="draw d2" pathLength="1" cx="320" cy="112" r="19"/>
+      </svg>
+      <div class="rule"></div>
+      <div class="hero">
+        <h3>Twoje auto.<br><b>Nasza</b> obsesja.</h3>
+        <p class="sub">Naprawiamy, przerabiamy i dopieszczamy lakier, aż sami nie chcemy go oddać.</p>
+        <a class="cta" href="#">Umów wizytę</a>
+        <div class="chips"><span>MECHANIKA</span><span>KUSTOMIZACJA</span><span>DETAILING</span></div>
+      </div>
+    </div>
+    <div class="meta">
+      <h2>2. Rosso — „Officina Kurenai”</h2>
+      <p class="tag">Prowadzi Italia, elegancja i jeden szlachetny kolor</p>
+      <div class="sw"><i style="background:#0d0b0a"></i><i style="background:#e10600"></i><i style="background:#f3ead8"></i></div>
+      <ul>
+        <li><b>Element startowy:</b> czerwona smuga jak ślad tylnych świateł na długim naświetlaniu, a za nią rysuje się sylwetka auta.</li>
+        <li><b>Typografia:</b> kursywa Bodoni, czyli magazynowy luksus, plus techniczne opisy krojem maszynowym.</li>
+        <li><b>Ryzyko:</b> najmniej neonu, więc Tokio jest tu tylko akcentem.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="col">
+    <div class="phone p3">
+      <div class="demo">Projekt pokazowy · firma fikcyjna</div>
+      <div class="nav" style="z-index:6"><div class="logo">Koi <em>&amp;</em> Chrome</div><div class="burger"></div></div>
+      <div class="sign" aria-hidden="true"><small>Otwarte do późna</small><span>W</span><span>A</span><span>R</span><span>S</span><span>Z</span><span>T</span><span>A</span><span>T</span></div>
+      <svg class="car" viewBox="0 0 400 150" aria-hidden="true" style="z-index:3">
+        <path class="draw" pathLength="1" d="M14 112 L14 101 C16 95 24 91 42 89 L98 81 C124 68 152 55 192 51 C232 47 270 51 298 65 L332 81 C362 85 384 91 390 101 L392 112 L346 112 A26 26 0 0 0 294 112 L122 112 A26 26 0 0 0 70 112 Z"/>
+        <path class="draw d2 accent" pathLength="1" d="M150 72 C172 60 210 56 246 59 L284 74 Z"/>
+        <circle class="draw d2" pathLength="1" cx="96" cy="112" r="19"/><circle class="draw d2" pathLength="1" cx="320" cy="112" r="19"/>
+      </svg>
+      <div class="hero">
+        <h3>Od śruby<br>do <em>lustra.</em></h3>
+        <p class="sub">Mechanika, przeróbki i detailing w warsztacie, który pachnie olejem i woskiem.</p>
+        <a class="cta" href="#">Umów wizytę →</a>
+        <div class="chips"><span>MECHANIKA</span><span>KUSTOM</span><span>DETAILING</span></div>
+      </div>
+    </div>
+    <div class="meta">
+      <h2>3. Chrom i neon — „Koi &amp; Chrome”</h2>
+      <p class="tag">Prowadzi Ameryka, surowy garaż z neonowym szyldem</p>
+      <div class="sw"><i style="background:#141313"></i><i style="background:#ffb000"></i><i style="background:#cfd3d6"></i><i style="background:#efe9df"></i></div>
+      <ul>
+        <li><b>Element startowy:</b> neonowy szyld zapala się litera po literze z charakterystycznym mrugnięciem, a pod nim chromowana sylwetka auta.</li>
+        <li><b>Typografia:</b> ciężki, wąski krój jak z szyldów i plakatów oraz ziarnista faktura tła.</li>
+        <li><b>Ryzyko:</b> najbardziej „brudny” i najmniej luksusowy, więc mocno trzeba pilnować czytelności.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>
