@@ -3,10 +3,8 @@ const path = require('path');
 const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 
-const tomorrow = (() => {
-  const d = new Date(Date.now() + 86400000);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-})();
+// Najbliższy dzień roboczy (pn–pt), bo w niedzielę warsztat jest zamknięty.
+const tomorrow = require('./helpers').nextWeekday();
 
 async function axe(page) {
   const res = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
@@ -59,7 +57,7 @@ test.describe('dostępność (axe, WCAG 2 AA)', () => {
     await page.getByLabel('Marka i model').fill('Nissan Silvia');
     await page.locator('fieldset[data-step="2"] [data-next]').click();
     await page.getByLabel('Preferowany dzień').fill(tomorrow);
-    await page.getByLabel('Rano').check();
+    await page.getByLabel('Popołudnie').check();
     await page.getByLabel('Imię').fill('Kuba');
     await page.getByLabel('Telefon lub e-mail').fill('600100200');
     await page.locator('fieldset[data-step="3"] button[type="submit"]').click();

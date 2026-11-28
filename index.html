@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Unbounded:wght@500;800&display=swap">
-  <link rel="stylesheet" href="css/style.css">  <script type="module" src="js/main.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#tresc">Przejdź do treści</a>
@@ -103,7 +104,7 @@
                  srcset="https://images.unsplash.com/photo-1756575527484-2839c593ed84?w=480&h=300&fit=crop&auto=format&q=70 480w,
                          https://images.unsplash.com/photo-1756575527484-2839c593ed84?w=800&h=500&fit=crop&auto=format&q=70 800w,
                          https://images.unsplash.com/photo-1756575527484-2839c593ed84?w=1200&h=750&fit=crop&auto=format&q=70 1200w"
-                 sizes="(min-width: 960px) 60vw, 100vw"
+                 sizes="(min-width: 1240px) 620px, (min-width: 960px) 50vw, 100vw"
                  width="800" height="500" loading="lazy" decoding="async"
                  alt="Mechanik przy samochodach w przyciemnionym warsztacie">
           </div>
@@ -126,13 +127,13 @@
                  srcset="https://images.unsplash.com/photo-1787820717429-6733cb91004a?w=480&h=300&fit=crop&auto=format&q=70 480w,
                          https://images.unsplash.com/photo-1787820717429-6733cb91004a?w=800&h=500&fit=crop&auto=format&q=70 800w,
                          https://images.unsplash.com/photo-1787820717429-6733cb91004a?w=1200&h=750&fit=crop&auto=format&q=70 1200w"
-                 sizes="(min-width: 960px) 60vw, 100vw"
+                 sizes="(min-width: 1240px) 620px, (min-width: 960px) 50vw, 100vw"
                  width="800" height="500" loading="lazy" decoding="async"
                  alt="Sportowe auto w ciemnym garażu oświetlone czerwonym i niebieskim światłem">
           </div>
           <div class="service__body">
             <h3>Customizacja</h3>
-            <p>Robimy auto, które wygląda i jedzie tak, jak je sobie wymyśliłeś, z głową i zgodnie z przepisami.</p>
+            <p>Auto ma wyglądać i jechać tak, jak je sobie wymarzysz. Robimy to z głową i zgodnie z przepisami.</p>
             <ul>
               <li>Zawieszenie gwintowane i geometria</li>
               <li>Felgi, opony i dystanse</li>
@@ -149,7 +150,7 @@
                  srcset="https://images.unsplash.com/photo-1708805282683-50a060eba80f?w=480&h=300&fit=crop&auto=format&q=70 480w,
                          https://images.unsplash.com/photo-1708805282683-50a060eba80f?w=800&h=500&fit=crop&auto=format&q=70 800w,
                          https://images.unsplash.com/photo-1708805282683-50a060eba80f?w=1200&h=750&fit=crop&auto=format&q=70 1200w"
-                 sizes="(min-width: 960px) 60vw, 100vw"
+                 sizes="(min-width: 1240px) 620px, (min-width: 960px) 50vw, 100vw"
                  width="800" height="500" loading="lazy" decoding="async"
                  alt="Dłoń w czarnej rękawicy czyści oponę miękką szczotką">
           </div>
@@ -218,7 +219,7 @@
         </div>
         <div class="principle reveal" style="--i:2">
           <h3>Umiemy powiedzieć „nie”</h3>
-          <p>Jeśli przeróbka zaszkodzi autu albo łamie przepisy, odradzimy ją.</p>
+          <p>Jeśli przeróbka zaszkodzi autu albo złamie przepisy, odradzimy ją.</p>
         </div>
         <div class="principle reveal" style="--i:3">
           <h3>Auto, nie numerek</h3>
@@ -234,7 +235,8 @@
       </header>
 
       <div class="booking reveal">
-        <div class="progress" data-progress role="progressbar" aria-label="Postęp rezerwacji" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-valuetext="Krok 1 z 3" style="--step:1">
+        <p class="noscript-note">Konfigurator działa z włączonym JavaScriptem. Włącz go w przeglądarce, żeby przejść trzy kroki rezerwacji. To projekt pokazowy, więc i tak nic nie zostanie wysłane.</p>
+        <div class="progress" data-progress role="progressbar" aria-label="Postęp rezerwacji" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-valuetext="Krok 1 z 3" data-step="1" style="--step:1">
           <ol class="progress__steps" aria-hidden="true">
             <li>Usługa</li><li>Auto</li><li>Termin</li>
           </ol>
@@ -294,9 +296,10 @@
               <input id="f-date" name="date" type="date" aria-describedby="err-date">
               <p class="field-error" id="err-date" aria-live="polite"></p>
             </div>
-            <fieldset class="field slots">
+            <fieldset class="field slots" aria-describedby="slot-hint err-slot">
               <legend class="field__legend">Pora dnia</legend>
-              <div class="slots__row" aria-describedby="err-slot">
+              <p class="hint hint--small" id="slot-hint">pn–pt: popołudnie lub wieczór (12:00–22:00), sobota: rano lub popołudnie (10:00–16:00), niedziela: zamknięte.</p>
+              <div class="slots__row">
                 <label class="chip"><input type="radio" name="slot" value="rano"><span>Rano</span></label>
                 <label class="chip"><input type="radio" name="slot" value="popołudnie"><span>Popołudnie</span></label>
                 <label class="chip"><input type="radio" name="slot" value="wieczór"><span>Wieczór</span></label>
@@ -320,7 +323,7 @@
           </fieldset>
         </form>
 
-        <div id="ticket" class="ticket" tabindex="-1" hidden aria-labelledby="ticket-title">
+        <div id="ticket" class="ticket" role="region" tabindex="-1" hidden aria-labelledby="ticket-title">
           <div class="ticket__head">
             <p class="ticket__brand">YORU<span>/</span>GARAGE</p>
             <p class="ticket__no">Zlecenie <strong data-ticket-number>YG-0000</strong></p>
@@ -345,7 +348,7 @@
   <footer id="kontakt" class="footer">
     <div class="footer__inner">
       <div class="footer__brand">
-        <a class="logo" href="#start">YORU<span aria-hidden="true">/</span>GARAGE</a>
+        <a class="logo" href="#start" aria-label="Yoru Garage — początek strony">YORU<span aria-hidden="true">/</span>GARAGE</a>
         <p>Mechanika, customizacja i detailing. Nocny warsztat od pasjonatów dla pasjonatów.</p>
       </div>
       <div class="footer__col">
@@ -365,7 +368,7 @@
         <a href="https://unsplash.com/photos/WbKt-WmdMf8" rel="noopener">Lorenzo Fustaino</a>,
         <a href="https://unsplash.com/photos/rcjqo9pYMOY" rel="noopener">Zoshua Colah</a>,
         <a href="https://unsplash.com/photos/8k_T1EwTySs" rel="noopener">Zac Nielson</a>.
-        Fonty: Unbounded, Inter (Google Fonts).</p>
+        Kroje pisma: Unbounded, Inter (Google Fonts).</p>
     </div>
   </footer>
 

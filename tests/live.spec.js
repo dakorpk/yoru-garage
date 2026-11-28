@@ -37,7 +37,8 @@ test.describe('@live strona opublikowana', () => {
     expect(errors).toEqual([]);
 
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-    await page.screenshot({ path: `zrzuty/live-${testInfo.project.name}.png` });
+    // Zrzut do katalogu wyników testu, nie do śledzonych plików w zrzuty/.
+    await page.screenshot({ path: testInfo.outputPath(`live-${testInfo.project.name}.png`) });
   });
 
   test('przycisk „Umów wizytę” prowadzi do konfiguratora', async ({ page }) => {

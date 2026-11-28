@@ -1,9 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
-const tomorrow = (() => {
-  const d = new Date(Date.now() + 86400000);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-})();
+// Najbliższy dzień roboczy (pn–pt), bo w niedzielę warsztat jest zamknięty.
+const tomorrow = require('./helpers').nextWeekday();
 
 async function fillToTicket(page) {
   await page.goto('/#wizyta');
@@ -12,7 +10,7 @@ async function fillToTicket(page) {
   await page.getByLabel('Marka i model').fill('Toyota Supra');
   await page.locator('fieldset[data-step="2"] [data-next]').click();
   await page.getByLabel('Preferowany dzień').fill(tomorrow);
-  await page.getByLabel('Rano').check();
+  await page.getByLabel('Popołudnie').check();
   await page.getByLabel('Imię').fill('Ewa');
   await page.getByLabel('Telefon lub e-mail').fill('ewa@example.com');
   await page.locator('fieldset[data-step="3"] button[type="submit"]').click();

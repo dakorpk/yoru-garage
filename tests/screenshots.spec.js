@@ -4,10 +4,8 @@ const { test, expect } = require('@playwright/test');
 const { scrollThrough } = require('./helpers');
 
 const out = (info, name) => path.join(__dirname, '..', 'zrzuty', `${info.project.name}-${name}.png`);
-const tomorrow = (() => {
-  const d = new Date(Date.now() + 86400000);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-})();
+// Najbliższy dzień roboczy (pn–pt), bo w niedzielę warsztat jest zamknięty.
+const tomorrow = require('./helpers').nextWeekday();
 
 test.describe('zrzuty @shots', () => {
   test('hero po animacji @shots', async ({ page }, info) => {

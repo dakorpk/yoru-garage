@@ -17,6 +17,10 @@
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --demo-h: 28px;
   --nav-h: 69px;
+  /* Margines treści: jak w .section (max-width --max + --pad), ale dla elementów na całą szerokość */
+  --gutter: max(var(--pad), calc((100% - var(--max)) / 2 + var(--pad)));
+  --field-line: #6f6896;
+  --field-line-hover: #938cbb;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -68,7 +72,7 @@ p { margin: 0; }
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 12px var(--pad);
+  padding: 12px var(--gutter);
   background: rgb(7 6 13 / .72);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -157,6 +161,7 @@ p { margin: 0; }
 }
 .accent { color: var(--cyan); }
 .cta {
+  border: 2px solid transparent;
   display: inline-flex; align-items: center; gap: 10px;
   min-height: 52px; padding: 0 24px;
   background: var(--magenta); color: #12000a;
@@ -181,11 +186,11 @@ p { margin: 0; }
 .hero {
   position: relative;
   isolation: isolate;
-  min-height: calc(100svh - var(--demo-h) - 69px);
+  min-height: calc(100svh - var(--demo-h) - var(--nav-h));
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 0 var(--pad) 40px;
+  padding: 0 var(--gutter) 40px;
   overflow: hidden;
 }
 .hero__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
@@ -293,7 +298,7 @@ p { margin: 0; }
     align-items: center;
     gap: 24px;
     padding-bottom: 64px;
-    min-height: calc(100svh - var(--demo-h) - 69px);
+    min-height: calc(100svh - var(--demo-h) - var(--nav-h));
     max-height: 980px;
   }
   .hero__content { grid-column: 1; grid-row: 1; }
@@ -505,10 +510,8 @@ p { margin: 0; }
   color: #9a93bd;
 }
 .progress__steps li:nth-child(-n + 1) { color: var(--text); }
-.progress[style*="--step:2"] .progress__steps li:nth-child(-n + 2),
-.progress[style*="--step: 2"] .progress__steps li:nth-child(-n + 2),
-.progress[style*="--step:3"] .progress__steps li,
-.progress[style*="--step: 3"] .progress__steps li { color: var(--text); }
+.progress[data-step="2"] .progress__steps li:nth-child(-n + 2),
+.progress[data-step="3"] .progress__steps li { color: var(--text); }
 .progress::before, .progress__bar {
   content: ""; position: absolute; left: 0; bottom: 0; height: 3px; border-radius: 3px;
 }
@@ -529,6 +532,7 @@ p { margin: 0; }
 }
 .booking__form legend:focus { outline: none; }
 .hint { color: var(--text-2); margin-bottom: 18px; }
+.hint--small { margin: -2px 0 12px; font-size: 14px; }
 .enter-right { animation: step-in-right .45s var(--ease-out) both; }
 .enter-left { animation: step-in-left .45s var(--ease-out) both; }
 @keyframes step-in-right { from { opacity: 0; transform: translateX(40px); } }
@@ -581,7 +585,7 @@ p { margin: 0; }
   padding: 12px 14px;
   background: var(--bg);
   color: var(--text);
-  border: 1px solid #3a3458;
+  border: 1px solid var(--field-line);
   border-radius: 8px;
   font: 400 16px/1.4 var(--font-body);
   color-scheme: dark;
@@ -589,7 +593,7 @@ p { margin: 0; }
 }
 .field textarea { resize: vertical; }
 .field input::placeholder, .field textarea::placeholder { color: #8a83ad; }
-.field input:hover, .field textarea:hover { border-color: #5a527f; }
+.field input:hover, .field textarea:hover { border-color: var(--field-line-hover); }
 .field input:focus, .field textarea:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgb(34 228 255 / .25); }
 .field input[aria-invalid="true"] { border-color: #ff6b8a; }
 .field-error { min-height: 0; margin-top: 6px; color: #ff8fa8; font-size: 14px; font-weight: 600; }
@@ -599,15 +603,16 @@ p { margin: 0; }
 .chip { position: relative; cursor: pointer; }
 .chip span {
   display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px;
-  border: 1px solid #3a3458; border-radius: 999px;
+  border: 1px solid var(--field-line); border-radius: 999px;
   background: var(--bg);
   transition: border-color .2s, background .2s, color .2s;
 }
-.chip:hover span { border-color: #5a527f; }
+.chip:hover span { border-color: var(--field-line-hover); }
 .chip input:checked + span { background: var(--cyan); border-color: var(--cyan); color: #00151a; font-weight: 600; }
 .chip input[aria-invalid="true"] + span { border-color: #ff6b8a; }
 
-.booking__nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; }
+.booking__nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 28px; }
+@media (max-width: 400px) { .booking__nav .btn { flex: 1 1 auto; } }
 .booking__nav [data-next]:only-child { margin-left: auto; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -619,7 +624,7 @@ p { margin: 0; }
 }
 .btn--primary { background: var(--magenta); color: #12000a; }
 .btn--primary:hover { transform: translateY(-2px); box-shadow: 0 0 28px rgb(255 45 149 / .55); }
-.btn--ghost { background: transparent; color: var(--text); border-color: #3a3458; }
+.btn--ghost { background: transparent; color: var(--text); border-color: var(--field-line); }
 .btn--ghost:hover { border-color: var(--cyan); color: var(--cyan); }
 
 /* Karta zlecenia */
@@ -673,7 +678,7 @@ p { margin: 0; }
 @media (min-width: 720px) {
   .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tile__box { padding: 56px 16px 20px; min-height: 150px; }
-  .tile__title { font-size: 15px; }
+  .tile__title { font-size: clamp(12px, 1.15vw, 15px); overflow-wrap: anywhere; }
   .tile__box::before { top: 18px; translate: 0 0; }
   .tile__box::after { top: 18px; margin-top: 3px; }
 }
@@ -681,13 +686,13 @@ p { margin: 0; }
 /* ---------- Stopka ---------- */
 .footer {
   margin-top: clamp(80px, 14vw, 160px);
-  padding: 56px var(--pad) 32px;
+  padding: 56px var(--gutter) 32px;
   border-top: 1px solid var(--line);
   background:
     radial-gradient(60% 120% at 100% 0%, rgb(255 45 149 / .12), transparent 60%),
     var(--bg);
 }
-.footer__inner, .footer__meta { max-width: var(--max); margin: 0 auto; }
+
 .footer__inner { display: grid; gap: 32px; }
 .footer__brand p { margin-top: 12px; color: var(--text-2); max-width: 28em; }
 .footer__title {
@@ -696,7 +701,7 @@ p { margin: 0; }
   color: var(--cyan);
 }
 .footer__col p { color: var(--text-2); }
-.fake { color: #a9a2cc; font-size: 14px; }
+.fake { color: #a9a2cc; font-size: 14px; white-space: nowrap; }
 .cta--small { min-height: 46px; margin-top: 18px; font-size: 14px; }
 .footer__meta {
   margin-top: 40px; padding-top: 20px;
@@ -713,6 +718,7 @@ p { margin: 0; }
 
 /* ---------- Przyklejony CTA (telefon) ---------- */
 .sticky-cta {
+  border: 2px solid transparent;
   position: fixed; left: 16px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom));
   z-index: 80;
   display: flex; align-items: center; justify-content: center; gap: 10px;
@@ -739,4 +745,34 @@ p { margin: 0; }
     transition-delay: 0s !important;
   }
   .js .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- Bez JavaScriptu ---------- */
+.noscript-note { display: none; }
+html:not(.js) .noscript-note {
+  display: block;
+  padding: 16px 18px;
+  border-left: 4px solid var(--magenta);
+  background: rgb(255 45 149 / .08);
+  color: var(--text);
+}
+html:not(.js) #booking, html:not(.js) .progress { display: none; }
+html:not(.js) .nav-toggle { display: none; }
+html:not(.js) .site-nav { flex-wrap: wrap; }
+html:not(.js) .nav-menu {
+  position: static;
+  flex-direction: row; flex-wrap: wrap; gap: 4px 18px;
+  padding: 0; background: none; border: 0;
+  visibility: visible; opacity: 1; transform: none;
+}
+html:not(.js) .nav-menu a { padding: 6px 0; border: 0; font: 600 14px/1.2 var(--font-body); }
+
+/* ---------- Tryb wysokiego kontrastu (Windows) ---------- */
+@media (forced-colors: active) {
+  .nav-toggle__bars, .nav-toggle__bars::before, .nav-toggle__bars::after { forced-color-adjust: none; background-color: CanvasText; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bars { background-color: transparent; }
+  .progress::before { forced-color-adjust: none; background: GrayText; }
+  .progress__bar { forced-color-adjust: none; background: Highlight; }
+  .chip input:checked + span { outline: 3px solid Highlight; outline-offset: 2px; }
+  .section__title { background: none; -webkit-text-fill-color: CanvasText; }
 }

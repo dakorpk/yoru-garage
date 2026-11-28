@@ -2,8 +2,9 @@ const { test, expect } = require('@playwright/test');
 
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const dayOffset = (n) => iso(new Date(Date.now() + n * 86400000));
+const { nextWeekday } = require('./helpers');
 
-const base = { services: ['detailing'], make: 'Mazda MX-5', year: '1999', notes: '', date: dayOffset(1), slot: 'wieczór', name: 'Jan', contact: 'jan@example.com' };
+const base = { services: ['detailing'], make: 'Mazda MX-5', year: '1999', notes: '', date: nextWeekday(), slot: 'wieczór', name: 'Jan', contact: 'jan@example.com' };
 
 async function validate(page, step, patch) {
   return page.evaluate(async ([step, data]) => {
@@ -27,9 +28,9 @@ test.describe('booking.js — funkcje czyste', () => {
     expect(Object.keys(await validate(page, 2, { year: 'abc' }))).toContain('year');
   });
 
-  test('krok 3: data z przeszłości odrzucona, dziś przyjęte', async ({ page }) => {
+  test('krok 3: data z przeszłości odrzucona, najbliższy dzień otwarcia przyjęty', async ({ page }) => {
     expect(Object.keys(await validate(page, 3, { date: dayOffset(-1) }))).toContain('date');
-    expect(await validate(page, 3, { date: dayOffset(0) })).toEqual({});
+    expect(await validate(page, 3, { date: nextWeekday(0) })).toEqual({});
   });
 
   test('krok 3: kontakt to telefon lub e-mail', async ({ page }) => {
@@ -79,7 +80,7 @@ test.describe('konfigurator — przeglądarka', () => {
     await step(page, 2).locator('[data-next]').click();
 
     await expect(step(page, 3)).toBeVisible();
-    await page.getByLabel('Preferowany dzień').fill(dayOffset(1));
+    await page.getByLabel('Preferowany dzień').fill(nextWeekday());
     await page.getByLabel('Wieczór').check();
     await page.getByLabel('Imię').fill('Jan');
     await page.getByLabel('Telefon lub e-mail').fill('jan@example.com');
@@ -130,8 +131,8 @@ test.describe('konfigurator — przeglądarka', () => {
     await step(page, 1).locator('[data-next]').click();
     await page.getByLabel('Marka i model').fill('Subaru Impreza');
     await step(page, 2).locator('[data-next]').click();
-    await page.getByLabel('Preferowany dzień').fill(dayOffset(2));
-    await page.getByLabel('Rano').check();
+    await page.getByLabel('Preferowany dzień').fill(nextWeekday(2));
+    await page.getByLabel('Popołudnie').check();
     await page.getByLabel('Imię').fill('Ola');
     await page.getByLabel('Telefon lub e-mail').fill('600 100 200');
     await step(page, 3).locator('button[type="submit"]').click();

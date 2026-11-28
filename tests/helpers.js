@@ -27,3 +27,25 @@ async function scrollThrough(page) {
 }
 
 module.exports = { collectConsoleErrors, hasHorizontalOverflow, scrollThrough };
+
+/** Data lokalna RRRR-MM-DD. */
+function isoDay(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/** Najbliższy dzień spełniający warunek, zaczynając od dziś + minOffset dni. */
+function nextDay(test, minOffset = 1) {
+  const d = new Date();
+  d.setDate(d.getDate() + minOffset);
+  while (!test(d.getDay())) d.setDate(d.getDate() + 1);
+  return isoDay(d);
+}
+/** Dzień roboczy pn–pt (warsztat otwarty 12–22). */
+const nextWeekday = (minOffset = 1) => nextDay((wd) => wd >= 1 && wd <= 5, minOffset);
+const nextSaturday = () => nextDay((wd) => wd === 6);
+const nextSunday = () => nextDay((wd) => wd === 0);
+
+module.exports.isoDay = isoDay;
+module.exports.nextWeekday = nextWeekday;
+module.exports.nextSaturday = nextSaturday;
+module.exports.nextSunday = nextSunday;

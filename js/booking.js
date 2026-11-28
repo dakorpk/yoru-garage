@@ -1,6 +1,8 @@
 // Konfigurator wizyty — projekt pokazowy. Dane nie są nigdzie wysyłane ani zapisywane.
 
 export const SLOTS = ['rano', 'popołudnie', 'wieczór'];
+/** Ile dni naprzód można rezerwować. */
+export const MAX_DAYS = 90;
 const NAME_RE = /^[\p{L}][\p{L} '\-]*[\p{L}]$/u;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^\+?\d{9,12}$/;
@@ -8,6 +10,18 @@ const PHONE_RE = /^\+?\d{9,12}$/;
 /** Data lokalna w formacie RRRR-MM-DD. */
 export function isoDate(d) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function addDays(d, n) {
+  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  x.setDate(x.getDate() + n);
+  return x;
+}
+
+/** Dzień tygodnia (0 = niedziela) dla daty RRRR-MM-DD, liczony lokalnie. */
+function weekday(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d).getDay();
 }
 
 /**
@@ -28,10 +42,19 @@ export function validateStep(step, data, today) {
     }
   }
   if (step === 3) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(data.date || '') || data.date < isoDate(today)) {
+    // Godziny otwarcia: pn–pt 12:00–22:00 (popołudnie, wieczór), sob 10:00–16:00 (rano, popołudnie), niedziela zamknięte.
+    const date = data.date || '';
+    let day = null;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < isoDate(today)) {
       errors.date = 'Wybierz dzisiejszą lub przyszłą datę.';
+    } else if (date > isoDate(addDays(today, MAX_DAYS))) {
+      errors.date = 'Wybierz datę w ciągu najbliższych 3 miesięcy.';
+    } else if ((day = weekday(date)) === 0) {
+      errors.date = 'W niedzielę warsztat jest zamknięty. Wybierz inny dzień.';
     }
     if (!SLOTS.includes(data.slot)) errors.slot = 'Wybierz porę dnia.';
+    else if (day >= 1 && day <= 5 && data.slot === 'rano') errors.slot = 'W tygodniu otwieramy o 12:00. Wybierz popołudnie lub wieczór.';
+    else if (day === 6 && data.slot === 'wieczór') errors.slot = 'W sobotę pracujemy do 16:00. Wybierz rano lub popołudnie.';
     const name = (data.name || '').trim();
     if (name.length < 2 || !NAME_RE.test(name)) errors.name = 'Podaj imię (same litery).';
     const contact = (data.contact || '').trim();
@@ -72,7 +95,13 @@ export function initBooking(form) {
   let current = 1;
 
   const dateInput = form.elements.namedItem('date');
-  if (dateInput) dateInput.min = isoDate(new Date());
+  const setDateLimits = () => {
+    if (!dateInput) return;
+    const now = new Date();
+    dateInput.min = isoDate(now);
+    dateInput.max = isoDate(addDays(now, MAX_DAYS));
+  };
+  setDateLimits();
 
   const fieldFor = (name) => {
     const el = form.elements.namedItem(name);
@@ -114,15 +143,21 @@ export function initBooking(form) {
     progress?.setAttribute('aria-valuenow', String(n));
     progress?.setAttribute('aria-valuetext', `Krok ${n} z ${steps.length}`);
     progress?.style.setProperty('--step', String(n));
+    if (progress) progress.dataset.step = String(n);
     next.querySelector('legend')?.focus({ preventScroll: false });
+  }
+
+  /** „Dalej”: sprawdza bieżący krok i przechodzi do następnego. */
+  function advance() {
+    const errors = validateStep(current, readForm(form), new Date());
+    if (Object.keys(errors).length) return showErrors(steps[current - 1], errors);
+    clearErrors(steps[current - 1]);
+    goTo(current + 1, 1);
   }
 
   form.addEventListener('click', (e) => {
     if (e.target.closest('[data-next]')) {
-      const errors = validateStep(current, readForm(form), new Date());
-      if (Object.keys(errors).length) return showErrors(steps[current - 1], errors);
-      clearErrors(steps[current - 1]);
-      goTo(current + 1, 1);
+      advance();
     } else if (e.target.closest('[data-prev]')) {
       goTo(current - 1, -1);
     }
@@ -141,6 +176,8 @@ export function initBooking(form) {
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    // Enter w polu wcześniejszego kroku (niejawne wysłanie) działa jak „Dalej”.
+    if (current < steps.length) return advance();
     const data = readForm(form);
     for (let s = 1; s <= steps.length; s++) {
       const errors = validateStep(s, data, new Date());
@@ -165,11 +202,14 @@ export function initBooking(form) {
     progress?.closest('.progress')?.setAttribute('hidden', '');
     ticket.hidden = false;
     ticket.classList.toggle('is-printing', motion);
-    ticket.focus();
+    ticket.focus({ preventScroll: true });
+    // Początek karty pod przyklejoną nawigacją (scroll-padding-top uwzględnia pasek demo i menu).
+    ticket.scrollIntoView({ block: 'start', behavior: motion ? 'smooth' : 'auto' });
   }
 
   ticket?.querySelector('[data-restart]')?.addEventListener('click', () => {
     form.reset();
+    setDateLimits();
     steps.forEach((fs) => clearErrors(fs));
     ticket.hidden = true;
     form.hidden = false;
