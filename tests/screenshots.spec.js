@@ -41,7 +41,7 @@ test.describe('zrzuty @shots', () => {
     await page.waitForTimeout(300);
     await page.locator('.booking').screenshot({ path: out(info, '07-krok1-blad') });
     await page.getByLabel('Mechanika').check();
-    await page.getByLabel('Customizacja').check();
+    await page.locator('#booking').getByLabel('Customizacja').check();
     await page.locator('fieldset[data-step="1"] [data-next]').click();
     await page.getByLabel('Marka i model').fill('Mazda MX-5 NA');
     await page.getByLabel(/Rok produkcji/).fill('1994');

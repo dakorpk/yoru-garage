@@ -10,7 +10,7 @@ test.describe('hero', () => {
   test('nagłówek mieści się w pierwszym ekranie', async ({ page }) => {
     await page.goto('./');
     const h1 = page.locator('h1');
-    await expect(h1).toHaveText('Naprawa. Tuning. Blask.');
+    await expect(h1).toHaveText('Naprawa. Customizacja. Blask.');
     expect(await inFirstScreen(page, h1)).toBe(true);
   });
 
@@ -54,4 +54,19 @@ test.describe('hero', () => {
     expect(res.offset).toBeCloseTo(0, 2);
     expect(res.anims).toBe(0);
   });
+});
+
+test('każde słowo nagłówka mieści się w kolumnie hero (320–1920 px)', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'szerokości ustawiane ręcznie');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const w of [320, 375, 390, 768, 960, 1100, 1440, 1920]) {
+    await page.setViewportSize({ width: w, height: 900 });
+    await page.goto('./');
+    await page.evaluate(() => document.fonts.ready);
+    const over = await page.evaluate(() => {
+      const right = document.querySelector('.hero__content').getBoundingClientRect().right;
+      return Math.max(...[...document.querySelectorAll('.hero__title span')].map((s) => s.getBoundingClientRect().right - right));
+    });
+    expect(over, `${w}px`).toBeLessThanOrEqual(0);
+  }
 });
