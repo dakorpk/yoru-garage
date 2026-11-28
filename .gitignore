@@ -4,3 +4,5 @@ playwright-report/
 .superpowers/
 .claude/settings.local.json
 CLAUDE.local.md
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
