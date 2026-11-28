@@ -4,7 +4,7 @@ const { hasHorizontalOverflow, scrollThrough } = require('./helpers');
 test.describe('sekcje treści', () => {
   test('trzy usługi z nagłówkami', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('.service h3')).toHaveText(['Mechanika', 'Kustomizacja', 'Detailing']);
+    await expect(page.locator('.service h3')).toHaveText(['Mechanika', 'Customizacja', 'Detailing']);
     for (const s of await page.locator('.service').all()) {
       expect(await s.locator('li').count()).toBeGreaterThanOrEqual(4);
     }
@@ -76,5 +76,20 @@ test.describe('sekcje treści', () => {
       const box = await card.boundingBox();
       expect(box.height).toBeGreaterThan(200);
     }
+  });
+});
+
+test.describe('autor i pisownia', () => {
+  test('stopka podpisuje autora linkiem do profilu GitHub', async ({ page }) => {
+    await page.goto('/');
+    const author = page.locator('.footer a[href="https://github.com/dakorpk"]');
+    await expect(author).toHaveText('dakorpk');
+    await expect(page.locator('.footer')).not.toContainText('[Twoje imię');
+  });
+
+  test('strona używa pisowni „customizacja”', async ({ page }) => {
+    await page.goto('/');
+    const text = (await page.title()) + (await page.locator('meta[name="description"]').getAttribute('content')) + (await page.content());
+    expect(text.toLowerCase()).not.toContain('kustomiz');
   });
 });

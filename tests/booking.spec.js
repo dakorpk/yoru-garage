@@ -97,7 +97,7 @@ test.describe('konfigurator — przeglądarka', () => {
   });
 
   test('„Wstecz” zachowuje wpisane dane', async ({ page }) => {
-    await page.getByLabel('Kustomizacja').check();
+    await page.getByLabel('Customizacja').check();
     await step(page, 1).locator('[data-next]').click();
     await page.getByLabel('Marka i model').fill('Honda Civic');
     await step(page, 2).locator('[data-next]').click();

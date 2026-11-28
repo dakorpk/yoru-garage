@@ -25,7 +25,7 @@ test.describe('hero', () => {
   test('od razu widać, co firma robi', async ({ page }) => {
     await page.goto('/');
     const lead = (await page.locator('#start .hero__lead').innerText()).toLowerCase();
-    for (const word of ['mechanika', 'kustomizacja', 'detailing']) expect(lead).toContain(word);
+    for (const word of ['mechanika', 'customizacja', 'detailing']) expect(lead).toContain(word);
   });
 
   test('nawigacja ma linki do sekcji', async ({ page }) => {
