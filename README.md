@@ -1,6 +1,6 @@
 # Yoru Garage — pokazowa strona usługowa
 
-Projekt do portfolio. **Yoru Garage to firma fikcyjna**: nocny warsztat, który łączy mechanikę, kustomizację i detailing aut. Na stronie nie ma zmyślonych opinii ani statystyk. Adres i telefon są oznaczone jako fikcyjne, a konfigurator wizyty niczego nie wysyła ani nie zapisuje.
+Projekt do portfolio. **Yoru Garage to firma fikcyjna**: nocny warsztat, który łączy mechanikę, customizację i detailing aut. Na stronie nie ma zmyślonych opinii ani statystyk. Adres i telefon są oznaczone jako fikcyjne, a konfigurator wizyty niczego nie wysyła ani nie zapisuje.
 
 Kierunek wizualny „Neon Tokio”: czerń, magenta `#ff2d95`, cyjan `#22e4ff`, kroje Unbounded i Inter. Na start auto rysowane neonową linią, odbite w mokrym asfalcie.
 
