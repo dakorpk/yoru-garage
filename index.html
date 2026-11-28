@@ -13,7 +13,22 @@
 </head>
 <body>
   <a class="skip-link" href="#tresc">Przejdź do treści</a>
-  <div class="demo-bar" data-demo-bar>Projekt pokazowy · firma fikcyjna</div>
+  <div class="demo-bar" data-demo-bar>Projekt pokazowy. Firma fikcyjna.</div>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="pinstripe" viewBox="0 0 240 24">
+      <g class="ps-side" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M110 12 C100 12 96 4 88 4 C80 4 78 12 84 14 C89 16 92 10 87 9"/>
+        <path d="M96 15 C70 18 40 14 4 12"/>
+        <path d="M30 13 C24 8 16 8 14 12 C12 16 18 18 20 14"/>
+      </g>
+      <g class="ps-side" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" transform="translate(240 0) scale(-1 1)">
+        <path d="M110 12 C100 12 96 4 88 4 C80 4 78 12 84 14 C89 16 92 10 87 9"/>
+        <path d="M96 15 C70 18 40 14 4 12"/>
+        <path d="M30 13 C24 8 16 8 14 12 C12 16 18 18 20 14"/>
+      </g>
+      <path class="ps-core" d="M120 5 L126 12 L120 19 L114 12 Z" fill="none" stroke-width="2" style="stroke: var(--rosso)"/>
+    </symbol>
+  </svg>
 
   <header class="site-nav" data-nav>
     <a class="logo" href="#start" aria-label="Yoru Garage — początek strony">YORU<span aria-hidden="true">/</span>GARAGE</a>
@@ -62,7 +77,7 @@
         <h1 id="hero-title" class="hero__title"><span style="--i:0">Naprawa.</span> <span style="--i:1">Tuning.</span> <span class="accent" style="--i:2">Blask.</span></h1>
         <p class="hero__lead">Mechanika, customizacja i detailing w jednym garażu. Naprawimy, przerobimy i wypolerujemy Twoje auto — bo sami żyjemy motoryzacją.</p>
         <div class="hero__actions">
-          <a class="cta" href="#wizyta">Umów wizytę <span aria-hidden="true">→</span></a>
+          <a class="cta" href="#wizyta">Umów wizytę</a>
           <a class="link-ghost" href="#uslugi">Co robimy</a>
         </div>
       </div>
@@ -76,8 +91,8 @@
 
     <section id="uslugi" class="section" aria-labelledby="uslugi-title">
       <header class="section__head reveal">
-        <p class="eyebrow">Co robimy</p>
-        <h2 id="uslugi-title" class="section__title">Jeden garaż. <span class="accent">Trzy pasje.</span></h2>
+        <h2 id="uslugi-title" class="section__title">Jeden garaż, trzy pasje.</h2>
+        <svg class="pinstripe" aria-hidden="true" focusable="false"><use href="#pinstripe"/></svg>
         <p class="section__lead">Nie musisz wozić auta po trzech warsztatach. Mechanik, tuner i detailer pracują tu przy jednym stole i rozmawiają ze sobą.</p>
       </header>
 
@@ -88,12 +103,11 @@
                  srcset="https://images.unsplash.com/photo-1756575527484-2839c593ed84?w=480&h=300&fit=crop&auto=format&q=70 480w,
                          https://images.unsplash.com/photo-1756575527484-2839c593ed84?w=800&h=500&fit=crop&auto=format&q=70 800w,
                          https://images.unsplash.com/photo-1756575527484-2839c593ed84?w=1200&h=750&fit=crop&auto=format&q=70 1200w"
-                 sizes="(min-width: 960px) 30vw, 100vw"
+                 sizes="(min-width: 960px) 60vw, 100vw"
                  width="800" height="500" loading="lazy" decoding="async"
                  alt="Mechanik przy samochodach w przyciemnionym warsztacie">
           </div>
           <div class="service__body">
-            <span class="service__tag">01 / naprawa</span>
             <h3>Mechanika</h3>
             <p>Od diagnozy po jazdę próbną. Naprawiamy porządnie, a nie „żeby dojechało”.</p>
             <ul>
@@ -112,12 +126,11 @@
                  srcset="https://images.unsplash.com/photo-1787820717429-6733cb91004a?w=480&h=300&fit=crop&auto=format&q=70 480w,
                          https://images.unsplash.com/photo-1787820717429-6733cb91004a?w=800&h=500&fit=crop&auto=format&q=70 800w,
                          https://images.unsplash.com/photo-1787820717429-6733cb91004a?w=1200&h=750&fit=crop&auto=format&q=70 1200w"
-                 sizes="(min-width: 960px) 30vw, 100vw"
+                 sizes="(min-width: 960px) 60vw, 100vw"
                  width="800" height="500" loading="lazy" decoding="async"
                  alt="Sportowe auto w ciemnym garażu oświetlone czerwonym i niebieskim światłem">
           </div>
           <div class="service__body">
-            <span class="service__tag">02 / charakter</span>
             <h3>Customizacja</h3>
             <p>Robimy auto, które wygląda i jedzie tak, jak je sobie wymyśliłeś, z głową i zgodnie z przepisami.</p>
             <ul>
@@ -136,12 +149,11 @@
                  srcset="https://images.unsplash.com/photo-1708805282683-50a060eba80f?w=480&h=300&fit=crop&auto=format&q=70 480w,
                          https://images.unsplash.com/photo-1708805282683-50a060eba80f?w=800&h=500&fit=crop&auto=format&q=70 800w,
                          https://images.unsplash.com/photo-1708805282683-50a060eba80f?w=1200&h=750&fit=crop&auto=format&q=70 1200w"
-                 sizes="(min-width: 960px) 30vw, 100vw"
+                 sizes="(min-width: 960px) 60vw, 100vw"
                  width="800" height="500" loading="lazy" decoding="async"
                  alt="Dłoń w czarnej rękawicy czyści oponę miękką szczotką">
           </div>
           <div class="service__body">
-            <span class="service__tag">03 / blask</span>
             <h3>Detailing</h3>
             <p>Lakier jak lustro i wnętrze jak z salonu. Pracujemy cierpliwie, krok po kroku.</p>
             <ul>
@@ -158,26 +170,30 @@
 
     <section id="proces" class="section" aria-labelledby="proces-title">
       <header class="section__head reveal">
-        <p class="eyebrow">Jak pracujemy</p>
-        <h2 id="proces-title" class="section__title">Od telefonu <span class="accent">do kluczyków.</span></h2>
+        <h2 id="proces-title" class="section__title">Od telefonu do kluczyków.</h2>
+        <svg class="pinstripe" aria-hidden="true" focusable="false"><use href="#pinstripe"/></svg>
       </header>
       <ol class="steps">
         <li class="step reveal" style="--i:0">
+          <span class="step__mark"><span class="step__no" aria-hidden="true">1</span></span>
           <span class="step__dot" aria-hidden="true"></span>
           <h3>Zgłoszenie</h3>
           <p>Wypełniasz konfigurator albo dzwonisz. Oddzwaniamy i dopytujemy o auto.</p>
         </li>
         <li class="step reveal" style="--i:1">
+          <span class="step__mark"><span class="step__no" aria-hidden="true">2</span></span>
           <span class="step__dot" aria-hidden="true"></span>
           <h3>Oględziny i wycena</h3>
           <p>Oglądamy auto na żywo. Mówimy, co warto zrobić, a co odpuścić. Wycenę dostajesz przed startem.</p>
         </li>
         <li class="step reveal" style="--i:2">
+          <span class="step__mark"><span class="step__no" aria-hidden="true">3</span></span>
           <span class="step__dot" aria-hidden="true"></span>
           <h3>Robota</h3>
           <p>Pracujemy etapami i wysyłamy zdjęcia postępów. Żadnych niespodzianek na rachunku.</p>
         </li>
         <li class="step reveal" style="--i:3">
+          <span class="step__mark"><span class="step__no" aria-hidden="true">4</span> <span class="step__flag" aria-hidden="true"></span></span>
           <span class="step__dot" aria-hidden="true"></span>
           <h3>Odbiór</h3>
           <p>Pokazujemy, co zostało zrobione, i podpowiadamy, jak o to dbać.</p>
@@ -187,8 +203,8 @@
 
     <section id="zasady" class="section" aria-labelledby="zasady-title">
       <header class="section__head reveal">
-        <p class="eyebrow">Nasze zasady</p>
-        <h2 id="zasady-title" class="section__title">Od pasjonatów <span class="accent">dla pasjonatów.</span></h2>
+        <h2 id="zasady-title" class="section__title">Od pasjonatów dla pasjonatów.</h2>
+        <svg class="pinstripe" aria-hidden="true" focusable="false"><use href="#pinstripe"/></svg>
         <p class="section__lead">Tego się trzymamy przy każdym aucie.</p>
       </header>
       <div class="principles">
@@ -212,8 +228,8 @@
     </section>
     <section id="wizyta" class="section" aria-labelledby="wizyta-title">
       <header class="section__head reveal">
-        <p class="eyebrow">Umów wizytę</p>
-        <h2 id="wizyta-title" class="section__title">Trzy kroki <span class="accent">do garażu.</span></h2>
+        <h2 id="wizyta-title" class="section__title">Trzy kroki do garażu.</h2>
+        <svg class="pinstripe" aria-hidden="true" focusable="false"><use href="#pinstripe"/></svg>
         <p class="section__lead">Powiedz, co i w jakim aucie mamy zrobić. Cennika z sufitu nie ma: wycenę dostajesz po oględzinach.</p>
       </header>
 
@@ -340,11 +356,11 @@
         <h2 class="footer__title">Kontakt</h2>
         <p>ul. Neonowa 8, Miasto Przykładowe <span class="fake">(adres fikcyjny)</span><br>
            +48 000 000 000 <span class="fake">(numer fikcyjny)</span></p>
-        <a class="cta cta--small" href="#wizyta">Umów wizytę <span aria-hidden="true">→</span></a>
+        <a class="cta cta--small" href="#wizyta">Umów wizytę</a>
       </div>
     </div>
     <div class="footer__meta">
-      <p><strong>Projekt portfolio — <a href="https://github.com/dakorpk">dakorpk</a>.</strong> Yoru Garage to firma fikcyjna. Strona nie zbiera ani nie wysyła żadnych danych.</p>
+      <p><strong>Projekt portfolio — <a href="https://github.com/dakorpk">Oskar Piwowar</a>.</strong> Yoru Garage to firma fikcyjna. Strona nie zbiera ani nie wysyła żadnych danych.</p>
       <p>Zdjęcia (licencja Unsplash):
         <a href="https://unsplash.com/photos/WbKt-WmdMf8" rel="noopener">Lorenzo Fustaino</a>,
         <a href="https://unsplash.com/photos/rcjqo9pYMOY" rel="noopener">Zoshua Colah</a>,
@@ -353,6 +369,6 @@
     </div>
   </footer>
 
-  <a class="sticky-cta" href="#wizyta" aria-hidden="true" tabindex="-1">Umów wizytę <span>→</span></a>
+  <a class="sticky-cta" href="#wizyta" aria-hidden="true" tabindex="-1">Umów wizytę</a>
 </body>
 </html>

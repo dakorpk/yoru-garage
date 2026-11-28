@@ -83,7 +83,7 @@ test.describe('autor i pisownia', () => {
   test('stopka podpisuje autora linkiem do profilu GitHub', async ({ page }) => {
     await page.goto('/');
     const author = page.locator('.footer a[href="https://github.com/dakorpk"]');
-    await expect(author).toHaveText('dakorpk');
+    await expect(author).toHaveText('Oskar Piwowar');
     await expect(page.locator('.footer')).not.toContainText('[Twoje imię');
   });
 
@@ -92,4 +92,9 @@ test.describe('autor i pisownia', () => {
     const text = (await page.title()) + (await page.locator('meta[name="description"]').getAttribute('content')) + (await page.content());
     expect(text.toLowerCase()).not.toContain('kustomiz');
   });
+});
+
+test('szkice kierunków też używają pisowni „customizacja”', async ({ page }) => {
+  await page.goto('/kierunki/');
+  expect((await page.content()).toLowerCase()).not.toContain('kustomiz');
 });

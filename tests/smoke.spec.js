@@ -8,7 +8,7 @@ test.describe('strona się ładuje', () => {
     await expect(page).toHaveTitle(/Yoru Garage/);
     const bar = page.locator('[data-demo-bar]');
     await expect(bar).toBeVisible();
-    await expect(bar).toHaveText('Projekt pokazowy · firma fikcyjna');
+    await expect(bar).toHaveText('Projekt pokazowy. Firma fikcyjna.');
     await page.waitForLoadState('networkidle');
     expect(errors).toEqual([]);
     expect(await hasHorizontalOverflow(page)).toBe(false);
