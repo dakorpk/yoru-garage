@@ -48,4 +48,4 @@ Projekty testowe: `mobile` (390×844, dotyk) i `desktop` (1440×900), dodatkowo 
 - Fonty: [Unbounded](https://fonts.google.com/specimen/Unbounded), [Inter](https://fonts.google.com/specimen/Inter) (Google Fonts).
 - Sylwetka auta i grafika: rysowane w SVG/CSS, bez nawiązań do konkretnych marek.
 
-Autor: [Twoje imię / link]
+Autor: dakorpk
