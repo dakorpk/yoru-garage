@@ -9,7 +9,9 @@
   <link rel="preload" href="fonts/unbounded-pl.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-pl.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
-  <script type="module" src="js/main.js"></script>
+  <!-- Klasa .js od razu (bez mignięcia treści); gdy moduł się nie wczyta (onerror) albo nie uruchomi w 4 s, strona wraca do wersji bez skryptu. -->
+  <script>if ('noModule' in HTMLScriptElement.prototype) { var d = document.documentElement; d.classList.add('js'); setTimeout(function () { if (!d.hasAttribute('data-ready')) d.classList.remove('js'); }, 4000); }</script>
+  <script type="module" src="js/main.js" onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
   <a class="skip-link" href="#tresc">Przejdź do treści</a>
@@ -46,6 +48,7 @@
 
   <main id="tresc">
     <section id="start" class="hero" aria-labelledby="hero-title">
+      <button type="button" class="motion-toggle" aria-pressed="false" data-motion-toggle><span class="motion-toggle__icon" aria-hidden="true"></span>Zatrzymaj animacje</button>
       <div class="hero__bg" aria-hidden="true">
         <svg class="hero__kanji" viewBox="0 0 200 200"><text x="100" y="172" text-anchor="middle">夜</text></svg>
         <div class="hero__floor"><div class="hero__grid"></div></div>
@@ -242,11 +245,12 @@
           <span class="progress__bar"></span>
         </div>
 
+        <p id="booking-status" class="sr-only" role="status" aria-live="polite"></p>
         <form id="booking" class="booking__form" novalidate>
           <fieldset data-step="1">
             <legend tabindex="-1">Co robimy z Twoim autem?</legend>
             <p class="hint">Możesz zaznaczyć kilka.</p>
-            <div class="tiles" role="group" aria-describedby="err-services">
+            <div class="tiles" role="group" aria-label="Usługi" aria-describedby="err-services">
               <label class="tile">
                 <input type="checkbox" name="services" value="Mechanika">
                 <span class="tile__box"><span class="tile__title">Mechanika</span><span class="tile__desc">naprawa, serwis, diagnoza</span></span>
@@ -260,7 +264,7 @@
                 <span class="tile__box"><span class="tile__title">Detailing</span><span class="tile__desc">lakier, powłoki, wnętrze</span></span>
               </label>
             </div>
-            <p class="field-error" id="err-services" aria-live="polite"></p>
+            <p class="field-error" id="err-services"></p>
             <div class="booking__nav">
               <button type="button" class="btn btn--primary" data-next>Dalej <span aria-hidden="true">→</span></button>
             </div>
@@ -271,12 +275,12 @@
             <div class="field">
               <label for="f-make">Marka i model</label>
               <input id="f-make" name="make" type="text" autocomplete="off" placeholder="Toyota Supra" aria-describedby="err-make">
-              <p class="field-error" id="err-make" aria-live="polite"></p>
+              <p class="field-error" id="err-make"></p>
             </div>
             <div class="field">
               <label for="f-year">Rok produkcji <span class="opt">(opcjonalnie)</span></label>
               <input id="f-year" name="year" type="text" inputmode="numeric" maxlength="4" placeholder="1998" aria-describedby="err-year">
-              <p class="field-error" id="err-year" aria-live="polite"></p>
+              <p class="field-error" id="err-year"></p>
             </div>
             <div class="field">
               <label for="f-notes">Co chcesz zrobić? <span class="opt">(opcjonalnie)</span></label>
@@ -293,7 +297,7 @@
             <div class="field">
               <label for="f-date">Preferowany dzień</label>
               <input id="f-date" name="date" type="date" aria-describedby="err-date">
-              <p class="field-error" id="err-date" aria-live="polite"></p>
+              <p class="field-error" id="err-date"></p>
             </div>
             <fieldset class="field slots" aria-describedby="slot-hint err-slot">
               <legend class="field__legend">Pora dnia</legend>
@@ -303,17 +307,17 @@
                 <label class="chip"><input type="radio" name="slot" value="popołudnie"><span>Popołudnie</span></label>
                 <label class="chip"><input type="radio" name="slot" value="wieczór"><span>Wieczór</span></label>
               </div>
-              <p class="field-error" id="err-slot" aria-live="polite"></p>
+              <p class="field-error" id="err-slot"></p>
             </fieldset>
             <div class="field">
               <label for="f-name">Imię</label>
               <input id="f-name" name="name" type="text" autocomplete="given-name" aria-describedby="err-name">
-              <p class="field-error" id="err-name" aria-live="polite"></p>
+              <p class="field-error" id="err-name"></p>
             </div>
             <div class="field">
               <label for="f-contact">Telefon lub e-mail</label>
               <input id="f-contact" name="contact" type="text" autocomplete="off" placeholder="600 000 000" aria-describedby="err-contact">
-              <p class="field-error" id="err-contact" aria-live="polite"></p>
+              <p class="field-error" id="err-contact"></p>
             </div>
             <div class="booking__nav">
               <button type="button" class="btn btn--ghost" data-prev><span aria-hidden="true">←</span> Wstecz</button>

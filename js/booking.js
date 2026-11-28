@@ -25,6 +25,38 @@ function weekday(iso) {
 }
 
 /**
+ * Godzina końca pory dnia albo null, gdy tego dnia jej nie ma.
+ * pn–pt 12:00–22:00: popołudnie do 17, wieczór do 22; sobota 10:00–16:00: rano do 13, popołudnie do 16; niedziela zamknięte.
+ */
+function slotEnd(day, slot) {
+  if (day >= 1 && day <= 5) return { popołudnie: 17, wieczór: 22 }[slot] ?? null;
+  if (day === 6) return { rano: 13, popołudnie: 16 }[slot] ?? null;
+  return null;
+}
+
+/** Czy pora dnia `slot` w dniu `iso` jest jeszcze dostępna względem chwili `now`. */
+function slotOpen(iso, slot, now) {
+  const end = slotEnd(weekday(iso), slot);
+  if (end === null) return false;
+  if (iso !== isoDate(now)) return true;
+  return now.getHours() + now.getMinutes() / 60 < end;
+}
+
+/** Poprawna data w zakresie rezerwacji (bez sprawdzania dnia tygodnia). */
+function dateError(date, today) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < isoDate(today)) return 'Wybierz dzisiejszą lub przyszłą datę.';
+  if (date > isoDate(addDays(today, MAX_DAYS))) return 'Wybierz datę w ciągu najbliższych 3 miesięcy.';
+  if (weekday(date) === 0) return 'W niedzielę warsztat jest zamknięty. Wybierz inny dzień.';
+  return '';
+}
+
+/** Pory dnia dostępne w dniu `iso` (pusta lista, gdy dzień jest niepoprawny lub zamknięty). */
+export function availableSlots(iso, now) {
+  if (dateError(iso || '', now)) return [];
+  return SLOTS.filter((s) => slotOpen(iso, s, now));
+}
+
+/**
  * Sprawdza jeden krok konfiguratora.
  * @returns {Record<string,string>} pusty obiekt = krok poprawny; klucz = nazwa pola, wartość = komunikat.
  */
@@ -42,19 +74,14 @@ export function validateStep(step, data, today) {
     }
   }
   if (step === 3) {
-    // Godziny otwarcia: pn–pt 12:00–22:00 (popołudnie, wieczór), sob 10:00–16:00 (rano, popołudnie), niedziela zamknięte.
     const date = data.date || '';
-    let day = null;
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < isoDate(today)) {
-      errors.date = 'Wybierz dzisiejszą lub przyszłą datę.';
-    } else if (date > isoDate(addDays(today, MAX_DAYS))) {
-      errors.date = 'Wybierz datę w ciągu najbliższych 3 miesięcy.';
-    } else if ((day = weekday(date)) === 0) {
-      errors.date = 'W niedzielę warsztat jest zamknięty. Wybierz inny dzień.';
-    }
+    const dErr = dateError(date, today);
+    if (dErr) errors.date = dErr;
+    const day = dErr ? null : weekday(date);
     if (!SLOTS.includes(data.slot)) errors.slot = 'Wybierz porę dnia.';
     else if (day >= 1 && day <= 5 && data.slot === 'rano') errors.slot = 'W tygodniu otwieramy o 12:00. Wybierz popołudnie lub wieczór.';
     else if (day === 6 && data.slot === 'wieczór') errors.slot = 'W sobotę pracujemy do 16:00. Wybierz rano lub popołudnie.';
+    else if (day !== null && !slotOpen(date, data.slot, today)) errors.slot = 'Ta pora dnia już minęła. Wybierz późniejszą albo inny dzień.';
     const name = (data.name || '').trim();
     if (name.length < 2 || !NAME_RE.test(name)) errors.name = 'Podaj imię (same litery).';
     const contact = (data.contact || '').trim();
@@ -102,6 +129,31 @@ export function initBooking(form) {
     dateInput.max = isoDate(addDays(now, MAX_DAYS));
   };
   setDateLimits();
+
+  // Wyłącza pory dnia, których w wybranym dniu nie ma (albo które dziś już minęły), i odświeża błąd daty.
+  const status = document.getElementById('booking-status');
+  const slotInputs = [...form.querySelectorAll('input[name="slot"]')];
+  function syncSlots({ announce = false } = {}) {
+    const date = dateInput?.value || '';
+    const now = new Date();
+    const open = date ? availableSlots(date, now) : SLOTS;
+    slotInputs.forEach((el) => {
+      el.disabled = !open.includes(el.value);
+      if (el.disabled) el.checked = false;
+    });
+    const errDate = form.querySelector('#err-date');
+    const msg = date ? dateError(date, now) : '';
+    if (errDate) errDate.textContent = msg;
+    if (msg) dateInput.setAttribute('aria-invalid', 'true'); else dateInput?.removeAttribute('aria-invalid');
+    const errSlot = form.querySelector('#err-slot');
+    if (errSlot?.textContent) {
+      errSlot.textContent = '';
+      slotInputs.forEach((el) => el.removeAttribute('aria-invalid'));
+    }
+    if (announce && status) status.textContent = msg;
+  }
+  dateInput?.addEventListener('change', () => syncSlots({ announce: true }));
+  dateInput?.addEventListener('input', () => syncSlots({ announce: true }));
 
   const fieldFor = (name) => {
     const el = form.elements.namedItem(name);
@@ -165,6 +217,7 @@ export function initBooking(form) {
 
   form.addEventListener('input', (e) => {
     const name = e.target.name;
+    if (name === 'date') return; // datę obsługuje syncSlots
     if (!name || !e.target.hasAttribute('aria-invalid') && name !== 'services' && name !== 'slot') return;
     const out = form.querySelector(`#err-${name}`);
     if (out && out.textContent) {
@@ -210,6 +263,7 @@ export function initBooking(form) {
   ticket?.querySelector('[data-restart]')?.addEventListener('click', () => {
     form.reset();
     setDateLimits();
+    syncSlots();
     steps.forEach((fs) => clearErrors(fs));
     ticket.hidden = true;
     form.hidden = false;

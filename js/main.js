@@ -1,8 +1,9 @@
 // Yoru Garage — ruch i nawigacja. Projekt pokazowy.
 import { initBooking } from './booking.js';
 
-// Klasa .js ukrywa elementy .reveal do czasu animacji — dodajemy ją tylko, gdy ten skrypt naprawdę działa.
+// Klasa .js ukrywa elementy .reveal do czasu animacji. Ustawia ją już skrypt w <head>; data-ready mówi mu, że moduł działa.
 document.documentElement.classList.add('js');
+document.documentElement.setAttribute('data-ready', '');
 
 export const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -61,8 +62,25 @@ export function initStickyCta() {
   state.forEach((_, el) => el && io.observe(el));
 }
 
+/** Przycisk „Zatrzymaj animacje”: pauzuje pętle (siatka, migotanie auta, pasek). Wybór zapamiętany w przeglądarce. */
+export function initMotionToggle() {
+  const btn = document.querySelector('[data-motion-toggle]');
+  if (!btn) return;
+  const KEY = 'yoru-motion';
+  const set = (paused) => {
+    document.documentElement.classList.toggle('motion-paused', paused);
+    btn.setAttribute('aria-pressed', String(paused));
+    try { paused ? localStorage.setItem(KEY, 'paused') : localStorage.removeItem(KEY); } catch { /* tryb prywatny */ }
+  };
+  let saved = false;
+  try { saved = localStorage.getItem(KEY) === 'paused'; } catch { /* tryb prywatny */ }
+  set(saved);
+  btn.addEventListener('click', () => set(btn.getAttribute('aria-pressed') !== 'true'));
+}
+
 function init() {
   initNav();
+  initMotionToggle();
   initReveal();
   initBooking(document.getElementById('booking'));
   initStickyCta();

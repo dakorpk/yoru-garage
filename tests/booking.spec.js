@@ -30,7 +30,7 @@ test.describe('booking.js — funkcje czyste', () => {
 
   test('krok 3: data z przeszłości odrzucona, najbliższy dzień otwarcia przyjęty', async ({ page }) => {
     expect(Object.keys(await validate(page, 3, { date: dayOffset(-1) }))).toContain('date');
-    expect(await validate(page, 3, { date: nextWeekday(0) })).toEqual({});
+    expect(await validate(page, 3, { date: nextWeekday(1) })).toEqual({});
   });
 
   test('krok 3: kontakt to telefon lub e-mail', async ({ page }) => {

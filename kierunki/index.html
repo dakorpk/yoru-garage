@@ -4,9 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3 kierunki wizualne — szkice</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Bodoni+Moda:ital,opsz,wght@1,6..96,500;1,6..96,800&family=Anton&family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<!-- Szkic bez fontów z Google: Unbounded i Inter z ../fonts, pozostałe kroje zastąpione systemowymi odpowiednikami. -->
+<style>
+  @font-face{font-family:'Unbounded';src:url('../fonts/unbounded-pl.woff2') format('woff2');font-weight:500 800;font-display:swap}
+  @font-face{font-family:'Inter';src:url('../fonts/inter-pl.woff2') format('woff2');font-weight:400 600;font-display:swap}
+  @font-face{font-family:'Bodoni Moda';src:local('Bodoni MT'),local('Didot'),local('Georgia');font-style:italic}
+  @font-face{font-family:'Anton';src:local('Impact'),local('Haettenschweiler'),local('Arial Black')}
+  @font-face{font-family:'JetBrains Mono';src:local('Cascadia Mono'),local('Consolas'),local('Menlo')}
+</style>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:#1c1c21;color:#eee;font-family:Inter,system-ui,sans-serif;padding:32px 16px 64px}

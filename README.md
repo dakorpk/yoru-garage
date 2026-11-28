@@ -2,7 +2,7 @@
 
 Projekt do portfolio. **Yoru Garage to firma fikcyjna**: nocny warsztat, który łączy mechanikę, customizację i detailing aut. Na stronie nie ma zmyślonych opinii ani statystyk. Adres i telefon są oznaczone jako fikcyjne, a konfigurator wizyty niczego nie wysyła ani nie zapisuje.
 
-Kierunek wizualny „Neon Tokio”: czerń, magenta `#ff2d95`, cyjan `#22e4ff`, kroje Unbounded i Inter. Na start auto rysowane neonową linią, odbite w mokrym asfalcie.
+Kierunek wizualny „Fuzja”: nocny Tokio (neon magenta `#ff2d95` i cyjan `#22e4ff` na czerni) połączony z chromem i ręcznym pinstripingiem amerykańskich chopperów oraz włoskim malowaniem wyścigowym (rosso `#e3242b`, szachownica). Kroje Unbounded i Inter z własnego serwera. Na start auto rysowane neonową linią; animacje w pętli można zatrzymać przyciskiem, a przy „ogranicz ruch” są wyłączone.
 
 ## Uruchomienie
 
@@ -36,7 +36,7 @@ Projekty testowe: `mobile` (390×844, dotyk) i `desktop` (1440×900), dodatkowo 
 | `js/main.js` | Menu, pojawianie się sekcji, przyklejony przycisk na telefonie |
 | `js/booking.js` | Konfigurator wizyty: walidacja (`validateStep`), karta zlecenia |
 | `tests/` | Testy Playwright |
-| `kierunki/` | Szkice trzech kierunków wizualnych z etapu projektowania |
+| `kierunki/` | Szkice trzech pierwszych kierunków wizualnych z etapu projektowania (bez fontów z Google) |
 
 ## Ruch i dostępność
 
