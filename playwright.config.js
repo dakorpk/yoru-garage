@@ -27,7 +27,7 @@ module.exports = defineConfig({
     },
   ],
   webServer: {
-    command: 'python -m http.server 4317 --bind 127.0.0.1',
+    command: 'python tests/serve.py 4317',
     url: 'http://localhost:4317',
     reuseExistingServer: true,
   },

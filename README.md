@@ -9,7 +9,7 @@ Kierunek wizualny „Neon Tokio”: czerń, magenta `#ff2d95`, cyjan `#22e4ff`, 
 Czysty HTML, CSS i JavaScript, bez budowania. Moduły ES wymagają serwera:
 
 ```powershell
-python -m http.server 4317 --bind 127.0.0.1
+python tests/serve.py 4317
 ```
 
 Strona będzie pod adresem http://localhost:4317.
@@ -45,7 +45,7 @@ Projekty testowe: `mobile` (390×844, dotyk) i `desktop` (1440×900), dodatkowo 
 ## Źródła
 
 - Zdjęcia (licencja Unsplash, ładowane z CDN Unsplash): [Lorenzo Fustaino](https://unsplash.com/photos/WbKt-WmdMf8), [Zoshua Colah](https://unsplash.com/photos/rcjqo9pYMOY), [Zac Nielson](https://unsplash.com/photos/8k_T1EwTySs).
-- Fonty: [Unbounded](https://fonts.google.com/specimen/Unbounded), [Inter](https://fonts.google.com/specimen/Inter) (Google Fonts).
+- Kroje pisma: [Unbounded](https://fonts.google.com/specimen/Unbounded), [Inter](https://fonts.google.com/specimen/Inter), licencja SIL Open Font License 1.1 (teksty licencji w `fonts/`). Pliki są na własnym serwerze, okrojone do znaków łacińskich z polskimi literami (`fonts/*-pl.woff2`).
 - Sylwetka auta i grafika: rysowane w SVG/CSS, bez nawiązań do konkretnych marek.
 
 Autor: Oskar Piwowar ([github.com/dakorpk](https://github.com/dakorpk))

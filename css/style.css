@@ -1,4 +1,22 @@
 /* Yoru Garage — projekt pokazowy. Mobile first. */
+
+/* Kroje pisma z własnego serwera (SIL OFL 1.1, licencje w fonts/). Fonty zmienne, okrojone do łaciny z polskimi znakami. */
+@font-face {
+  font-family: 'Unbounded';
+  src: url('../fonts/unbounded-pl.woff2') format('woff2');
+  font-weight: 500 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20-7E, U+A0-FF, U+104-107, U+118-119, U+141-144, U+15A-15B, U+179-17C, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2190, U+2192;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/inter-pl.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20-7E, U+A0-FF, U+104-107, U+118-119, U+141-144, U+15A-15B, U+179-17C, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2190, U+2192;
+}
 :root {
   --bg: #07060d;
   --bg-2: #0f0d1a;

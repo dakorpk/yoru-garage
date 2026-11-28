@@ -4,7 +4,7 @@
     {
       "name": "static",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "4317", "--bind", "127.0.0.1"],
+      "runtimeArgs": ["tests/serve.py", "4317"],
       "port": 4317,
       "autoPort": false
     }
