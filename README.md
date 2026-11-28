@@ -9,19 +9,21 @@ Kierunek wizualny „Neon Tokio”: czerń, magenta `#ff2d95`, cyjan `#22e4ff`, 
 Czysty HTML, CSS i JavaScript, bez budowania. Moduły ES wymagają serwera:
 
 ```powershell
-python tests/serve.py 4317
+python serve.py 4318
 ```
 
-Strona będzie pod adresem http://localhost:4317.
+Strona będzie pod adresem http://localhost:4318/. Wersja na żywo: https://dakorpk.github.io/yoru-garage/.
 
 ## Testy (Playwright + axe)
 
 ```powershell
 npm install
 npx playwright install chromium
-npm test        # testy funkcjonalne, dostępność WCAG 2 AA, budżet rozmiaru
-npm run shots   # zrzuty ekranu telefon/komputer do folderu zrzuty/
+npm test             # testy funkcjonalne, dostępność WCAG 2 AA, budżet rozmiaru
+npm run shots        # zrzuty ekranu telefon/komputer do zrzuty/
 ```
+
+Serwer testowy (`serve.py`, port 4318) Playwright uruchamia sam.
 
 Projekty testowe: `mobile` (390×844, dotyk) i `desktop` (1440×900), dodatkowo kontrola szerokości 320 px.
 

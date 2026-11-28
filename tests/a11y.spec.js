@@ -14,7 +14,7 @@ async function axe(page) {
 test.describe('przyklejony CTA', () => {
   test('telefon: ukryty na górze, widoczny w treści, ukryty przy konfiguratorze', async ({ page }, info) => {
     test.skip(info.project.name !== 'mobile', 'tylko telefon');
-    await page.goto('/');
+    await page.goto('./');
     const cta = page.locator('.sticky-cta');
     await expect(cta).not.toHaveClass(/is-shown/);
     await page.locator('#uslugi .service').nth(1).scrollIntoViewIfNeeded();
@@ -25,7 +25,7 @@ test.describe('przyklejony CTA', () => {
 
   test('komputer: niewidoczny', async ({ page }, info) => {
     test.skip(info.project.name !== 'desktop', 'tylko komputer');
-    await page.goto('/');
+    await page.goto('./');
     await page.locator('#proces').scrollIntoViewIfNeeded();
     await expect(page.locator('.sticky-cta')).toBeHidden();
   });
@@ -33,7 +33,7 @@ test.describe('przyklejony CTA', () => {
 
 test.describe('stopka', () => {
   test('dane kontaktowe oznaczone jako fikcyjne i informacja o portfolio', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     const footer = page.locator('footer#kontakt');
     await expect(footer).toContainText('fikcyjny');
     await expect(footer).toContainText('Projekt portfolio');
@@ -44,14 +44,14 @@ test.describe('stopka', () => {
 test.describe('dostępność (axe, WCAG 2 AA)', () => {
   test('strona bez naruszeń', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
+    await page.goto('./');
     await page.waitForLoadState('networkidle');
     expect(await axe(page)).toEqual([]);
   });
 
   test('karta zlecenia bez naruszeń', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/#wizyta');
+    await page.goto('./#wizyta');
     await page.getByLabel('Detailing').check();
     await page.locator('fieldset[data-step="1"] [data-next]').click();
     await page.getByLabel('Marka i model').fill('Nissan Silvia');
@@ -67,7 +67,7 @@ test.describe('dostępność (axe, WCAG 2 AA)', () => {
 
   test('menu telefonu otwiera się i zamyka klawiszem Esc', async ({ page }, info) => {
     test.skip(info.project.name !== 'mobile', 'tylko telefon');
-    await page.goto('/');
+    await page.goto('./');
     const toggle = page.locator('[data-nav-toggle]');
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');

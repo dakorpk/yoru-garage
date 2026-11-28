@@ -11,14 +11,14 @@ test.describe('kroje pisma z własnego serwera', () => {
     const local = [];
     page.on('request', (r) => { if (/fonts\.(googleapis|gstatic)\.com/.test(r.url())) google.push(r.url()); });
     page.on('response', (r) => { if (/\/fonts\/[^/]+\.woff2$/.test(r.url())) local.push(r.status()); });
-    await page.goto('/');
+    await page.goto('./');
     await page.evaluate(() => document.fonts.ready);
     expect(google).toEqual([]);
     expect(local).toEqual([200, 200]);
   });
 
   test('Unbounded i Inter są wczytane, także z polskimi literami', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     const ok = await page.evaluate(async () => {
       await document.fonts.ready;
       const loaded = [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, ''));
@@ -34,7 +34,7 @@ test.describe('kroje pisma z własnego serwera', () => {
   });
 
   test('fonty są zmienne: grubości 500 i 800 Unbounded różnią się szerokością', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     const [w500, w800] = await page.evaluate(async () => {
       await document.fonts.ready;
       const c = document.createElement('canvas').getContext('2d');
@@ -44,7 +44,7 @@ test.describe('kroje pisma z własnego serwera', () => {
   });
 
   test('krój nagłówka jest wczytywany z wyprzedzeniem (preload)', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     const preload = page.locator('link[rel="preload"][as="font"][href$="unbounded-pl.woff2"]');
     await expect(preload).toHaveCount(1);
     await expect(preload).toHaveAttribute('crossorigin', /.*/);

@@ -4,7 +4,7 @@ const { test, expect } = require('@playwright/test');
 const tomorrow = require('./helpers').nextWeekday();
 
 async function fillToTicket(page) {
-  await page.goto('/#wizyta');
+  await page.goto('./#wizyta');
   await page.getByLabel('Mechanika').check();
   await page.locator('fieldset[data-step="1"] [data-next]').click();
   await page.getByLabel('Marka i model').fill('Toyota Supra');
@@ -31,14 +31,14 @@ test('etykiety karty zlecenia mieszczą się w kolumnie', async ({ page }) => {
 });
 
 test('„Pora dnia” ma odstęp od pola daty', async ({ page }) => {
-  await page.goto('/#wizyta');
+  await page.goto('./#wizyta');
   const mt = await page.locator('fieldset.slots').evaluate((el) => parseFloat(getComputedStyle(el).marginTop));
   expect(mt).toBeGreaterThanOrEqual(12);
 });
 
 test('komputer: konfigurator stoi obok nagłówka sekcji', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop');
-  await page.goto('/');
+  await page.goto('./');
   const head = await page.locator('#wizyta .section__head').boundingBox();
   const form = await page.locator('#wizyta .booking').boundingBox();
   expect(form.x).toBeGreaterThan(head.x + head.width - 1);

@@ -6,14 +6,14 @@ test.describe('fuzja — układ i detale', () => {
     test.skip(info.project.name !== 'mobile', 'tylko telefon');
     await page.setViewportSize({ width: 375, height: 667 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
+    await page.goto('./');
     const box = await page.locator('#start a.cta').boundingBox();
     expect(box).not.toBeNull();
     expect(box.y + box.height).toBeLessThanOrEqual(667);
   });
 
   test('nagłówki sekcji bez etykiet nad nimi i bez wersalików', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     await expect(page.locator('.section__head .eyebrow')).toHaveCount(0);
     for (const title of await page.locator('.section__title').all()) {
       expect(await title.evaluate((el) => getComputedStyle(el).textTransform)).toBe('none');
@@ -21,7 +21,7 @@ test.describe('fuzja — układ i detale', () => {
   });
 
   test('pod nagłówkami sekcji jest ornament pinstripingu, ukryty przed czytnikami', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     const stripes = page.locator('.section__head .pinstripe');
     expect(await stripes.count()).toBeGreaterThanOrEqual(4);
     for (const s of await stripes.all()) await expect(s).toHaveAttribute('aria-hidden', 'true');
@@ -30,7 +30,7 @@ test.describe('fuzja — układ i detale', () => {
   test('komputer: usługi to naprzemienne rzędy z dużym zdjęciem', async ({ page }, info) => {
     test.skip(info.project.name !== 'desktop', 'tylko komputer');
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
+    await page.goto('./');
     const rows = await page.locator('.service').all();
     expect(rows).toHaveLength(3);
     const sides = [];
@@ -45,7 +45,7 @@ test.describe('fuzja — układ i detale', () => {
   });
 
   test('zdjęcia usług mają pas wyścigowy', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     for (const media of await page.locator('.service__media').all()) {
       const content = await media.evaluate((el) => getComputedStyle(el, '::after').content);
       expect(content).not.toBe('none');
@@ -53,7 +53,7 @@ test.describe('fuzja — układ i detale', () => {
   });
 
   test('proces: numery startowe 1–4 i szachownica przy odbiorze', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     await expect(page.locator('.step__no')).toHaveText(['1', '2', '3', '4']);
     for (const no of await page.locator('.step__no').all()) await expect(no).toHaveAttribute('aria-hidden', 'true');
     await expect(page.locator('.step').last().locator('.step__flag')).toHaveCount(1);
@@ -61,7 +61,7 @@ test.describe('fuzja — układ i detale', () => {
   });
 
   test('zasady to tablica, nie karty', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     for (const p of await page.locator('.principle').all()) {
       const style = await p.evaluate((el) => {
         const cs = getComputedStyle(el);
@@ -73,7 +73,7 @@ test.describe('fuzja — układ i detale', () => {
   });
 
   test('przyciski CTA bez strzałek, pasek demo bez środkowej kropki', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     for (const cta of await page.locator('a.cta, .sticky-cta, .nav-menu__cta').all()) {
       expect(await cta.textContent()).not.toContain('→');
     }

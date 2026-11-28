@@ -8,13 +8,13 @@ const base = { services: ['detailing'], make: 'Mazda MX-5', year: '1999', notes:
 
 async function validate(page, step, patch) {
   return page.evaluate(async ([step, data]) => {
-    const m = await import('/js/booking.js');
+    const m = await import(new URL('js/booking.js', document.baseURI).href);
     return m.validateStep(step, data, new Date());
   }, [step, { ...base, ...patch }]);
 }
 
 test.describe('booking.js — funkcje czyste', () => {
-  test.beforeEach(async ({ page }) => { await page.goto('/'); });
+  test.beforeEach(async ({ page }) => { await page.goto('./'); });
 
   test('krok 1 wymaga przynajmniej jednej usługi', async ({ page }) => {
     expect(Object.keys(await validate(page, 1, { services: [] }))).toContain('services');
@@ -47,14 +47,14 @@ test.describe('booking.js — funkcje czyste', () => {
   });
 
   test('numer zlecenia ma format YG-dddd', async ({ page }) => {
-    const n = await page.evaluate(async () => (await import('/js/booking.js')).ticketNumber(new Date(), () => 0.5));
+    const n = await page.evaluate(async () => (await import(new URL('js/booking.js', document.baseURI).href)).ticketNumber(new Date(), () => 0.5));
     expect(n).toMatch(/^YG-\d{4}$/);
   });
 });
 
 test.describe('konfigurator — przeglądarka', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/#wizyta');
+    await page.goto('./#wizyta');
   });
 
   const step = (page, n) => page.locator(`#booking fieldset[data-step="${n}"]`);

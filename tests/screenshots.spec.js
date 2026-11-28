@@ -9,13 +9,13 @@ const tomorrow = require('./helpers').nextWeekday();
 
 test.describe('zrzuty @shots', () => {
   test('hero po animacji @shots', async ({ page }, info) => {
-    await page.goto('/');
+    await page.goto('./');
     await page.waitForTimeout(3800);
     await page.screenshot({ path: out(info, '01-hero') });
   });
 
   test('cała strona @shots', async ({ page }, info) => {
-    await page.goto('/');
+    await page.goto('./');
     await page.waitForLoadState('networkidle');
     await scrollThrough(page);
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
@@ -24,7 +24,7 @@ test.describe('zrzuty @shots', () => {
   });
 
   test('sekcje w kadrze @shots', async ({ page }, info) => {
-    await page.goto('/');
+    await page.goto('./');
     await page.waitForLoadState('networkidle');
     for (const [id, name] of [['#uslugi', '03-uslugi'], ['#proces', '04-proces'], ['#zasady', '05-zasady'], ['#kontakt', '06-stopka']]) {
       await page.locator(id).evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
@@ -34,7 +34,7 @@ test.describe('zrzuty @shots', () => {
   });
 
   test('konfigurator z błędem i karta zlecenia @shots', async ({ page }, info) => {
-    await page.goto('/');
+    await page.goto('./');
     await page.locator('#wizyta').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
     await page.waitForTimeout(1000);
     await page.locator('fieldset[data-step="1"] [data-next]').click();
@@ -60,7 +60,7 @@ test.describe('zrzuty @shots', () => {
 
   test('menu telefonu @shots', async ({ page }, info) => {
     test.skip(info.project.name !== 'mobile');
-    await page.goto('/');
+    await page.goto('./');
     await page.locator('[data-nav-toggle]').click();
     await page.waitForTimeout(400);
     await page.screenshot({ path: out(info, '10-menu') });
@@ -68,7 +68,7 @@ test.describe('zrzuty @shots', () => {
 
   test('przyklejony CTA @shots', async ({ page }, info) => {
     test.skip(info.project.name !== 'mobile');
-    await page.goto('/');
+    await page.goto('./');
     await page.locator('#proces').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
     await page.waitForTimeout(1200);
     await page.screenshot({ path: out(info, '11-sticky-cta') });
@@ -76,7 +76,7 @@ test.describe('zrzuty @shots', () => {
 
   test('ogranicz ruch — hero @shots', async ({ page }, info) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
+    await page.goto('./');
     await page.waitForTimeout(300);
     await page.screenshot({ path: out(info, '12-reduced-motion') });
   });
@@ -84,7 +84,7 @@ test.describe('zrzuty @shots', () => {
   test('320 px — hero @shots', async ({ page }, info) => {
     test.skip(info.project.name !== 'mobile');
     await page.setViewportSize({ width: 320, height: 640 });
-    await page.goto('/');
+    await page.goto('./');
     await page.waitForTimeout(3800);
     await page.screenshot({ path: out(info, '13-320px') });
   });

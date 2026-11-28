@@ -1,12 +1,14 @@
 // @ts-check
 const { defineConfig, devices } = require('@playwright/test');
 
+// Testy Yoru Garage. Projekt działa samodzielnie: własny serwer (serve.py) na porcie 4318.
+// Z tego folderu: npm test. Z folderu nadrzędnego portfolio: npm run test:yoru.
 module.exports = defineConfig({
   testDir: './tests',
   timeout: 30_000,
   reporter: [['list']],
   use: {
-    baseURL: 'http://localhost:4317',
+    baseURL: 'http://localhost:4318/',
     locale: 'pl-PL',
     timezoneId: 'Europe/Warsaw',
   },
@@ -27,8 +29,8 @@ module.exports = defineConfig({
     },
   ],
   webServer: {
-    command: 'python tests/serve.py 4317',
-    url: 'http://localhost:4317',
+    command: 'python serve.py 4318',
+    url: 'http://localhost:4318/',
     reuseExistingServer: true,
   },
 });

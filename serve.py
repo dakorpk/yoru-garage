@@ -4,7 +4,10 @@ Zastępuje `python -m http.server`, którego kolejka połączeń (5) jest za kr�
 gdy Playwright otwiera kilka przeglądarek naraz — nadmiarowe połączenia były
 odrzucane i strona wczytywała się bez CSS albo fontów.
 
-Użycie: python tests/serve.py [port]   (domyślnie 4317, tylko 127.0.0.1)
+Serwuje katalog tego projektu (Yoru Garage) pod adresem głównym:
+http://127.0.0.1:4318/
+
+Użycie: python serve.py [port]   (domyślnie 4318, tylko 127.0.0.1)
 """
 import functools
 import os
@@ -25,8 +28,8 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 if __name__ == '__main__':
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 4317
-    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else 4318
+    root = os.path.dirname(os.path.abspath(__file__))
     handler = functools.partial(Handler, directory=root)
     with Server(('127.0.0.1', port), handler) as httpd:
         print(f'Serwuję {root} na http://127.0.0.1:{port}', flush=True)

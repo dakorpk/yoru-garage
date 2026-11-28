@@ -4,8 +4,8 @@
     {
       "name": "static",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["tests/serve.py", "4317"],
-      "port": 4317,
+      "runtimeArgs": ["serve.py", "4318"],
+      "port": 4318,
       "autoPort": false
     }
   ]

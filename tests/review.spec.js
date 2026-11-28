@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 const { nextWeekday, nextSaturday, nextSunday, isoDay } = require('./helpers');
 
 async function toStep(page, n) {
-  await page.goto('/#wizyta');
+  await page.goto('./#wizyta');
   if (n < 2) return;
   await page.getByLabel('Mechanika').check();
   await page.locator('fieldset[data-step="1"] [data-next]').click();
@@ -22,7 +22,7 @@ async function fillStep3AndSubmit(page) {
 
 async function validate(page, step, patch) {
   const base = { services: ['Detailing'], make: 'Mazda MX-5', year: '', notes: '', date: nextWeekday(), slot: 'wieczór', name: 'Jan', contact: 'jan@example.com' };
-  return page.evaluate(async ([s, d]) => (await import('/js/booking.js')).validateStep(s, d, new Date()), [step, { ...base, ...patch }]);
+  return page.evaluate(async ([s, d]) => (await import(new URL('js/booking.js', document.baseURI).href)).validateStep(s, d, new Date()), [step, { ...base, ...patch }]);
 }
 
 /** Kontrast WCAG między dwoma kolorami rgb(). */
@@ -71,7 +71,7 @@ test.describe('konfigurator po przeglądzie', () => {
   });
 
   test('godziny otwarcia: niedziela, rano w tygodniu i wieczór w sobotę odrzucone', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     expect(Object.keys(await validate(page, 3, { date: nextSunday() }))).toContain('date');
     expect(Object.keys(await validate(page, 3, { date: nextWeekday(), slot: 'rano' }))).toContain('slot');
     expect(Object.keys(await validate(page, 3, { date: nextSaturday(), slot: 'wieczór' }))).toContain('slot');
@@ -80,7 +80,7 @@ test.describe('konfigurator po przeglądzie', () => {
   });
 
   test('data najwyżej 3 miesiące naprzód; pole daty ma min i max', async ({ page }) => {
-    await page.goto('/#wizyta');
+    await page.goto('./#wizyta');
     const far = new Date(); far.setDate(far.getDate() + 120);
     expect(Object.keys(await validate(page, 3, { date: isoDay(far) }))).toContain('date');
     expect(Object.keys(await validate(page, 3, { date: '9999-12-31' }))).toContain('date');
@@ -89,7 +89,7 @@ test.describe('konfigurator po przeglądzie', () => {
   });
 
   test('pole „Pora dnia” podpowiada godziny otwarcia', async ({ page }) => {
-    await page.goto('/#wizyta');
+    await page.goto('./#wizyta');
     await expect(page.locator('#slot-hint')).toContainText('pn–pt');
     await expect(page.locator('fieldset.slots')).toHaveAttribute('aria-describedby', /slot-hint/);
     await expect(page.locator('fieldset.slots')).toHaveAttribute('aria-describedby', /err-slot/);
@@ -116,7 +116,7 @@ test.describe('wygląd i dostępność po przeglądzie', () => {
     test.skip(info.project.name !== 'desktop', 'tylko komputer');
     for (const w of [720, 960, 1100, 1140, 1180, 1240]) {
       await page.setViewportSize({ width: w, height: 900 });
-      await page.goto('/#wizyta');
+      await page.goto('./#wizyta');
       const over = await page.evaluate(() => [...document.querySelectorAll('.tile__box')].map((bx) => {
         const r = document.createRange(); r.selectNodeContents(bx.querySelector('.tile__title'));
         const pad = parseFloat(getComputedStyle(bx).paddingRight);
@@ -130,7 +130,7 @@ test.describe('wygląd i dostępność po przeglądzie', () => {
     test.skip(info.project.name !== 'desktop', 'tylko komputer');
     for (const w of [1440, 1920]) {
       await page.setViewportSize({ width: w, height: 1000 });
-      await page.goto('/');
+      await page.goto('./');
       const xs = await page.evaluate(() => ['.site-nav .logo', '.hero__content', '#uslugi .section__title', '.footer__inner'].map((s) => Math.round(document.querySelector(s).getBoundingClientRect().left)));
       for (const x of xs) expect(Math.abs(x - xs[0]), `${w}px: ${xs}`).toBeLessThanOrEqual(1);
     }
@@ -149,17 +149,17 @@ test.describe('wygląd i dostępność po przeglądzie', () => {
   });
 
   test('logo w stopce ma czytelną nazwę', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     await expect(page.locator('.footer .logo')).toHaveAttribute('aria-label', /Yoru Garage/);
   });
 
   test('„(adres fikcyjny)” nie łamie się w środku', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     expect(await page.locator('.fake').first().evaluate((el) => getComputedStyle(el).whiteSpace)).toBe('nowrap');
   });
 
   test('poprawki językowe: „złamie”, „Kroje pisma”', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     await expect(page.locator('#zasady')).toContainText('złamie przepisy');
     await expect(page.locator('.footer__meta')).toContainText('Kroje pisma');
     await expect(page.locator('.footer__meta')).not.toContainText('Fonty');
@@ -167,7 +167,7 @@ test.describe('wygląd i dostępność po przeglądzie', () => {
 
   test('komputer: zdjęcia usług nie są pobierane większe niż potrzeba', async ({ page }, info) => {
     test.skip(info.project.name !== 'desktop', 'tylko komputer');
-    await page.goto('/');
+    await page.goto('./');
     const img = page.locator('.service__media img').first();
     await img.scrollIntoViewIfNeeded();
     await expect.poll(() => img.evaluate((el) => el.currentSrc)).toContain('w=800');
@@ -178,7 +178,7 @@ test.describe('bez JavaScriptu', () => {
   test.use({ javaScriptEnabled: false });
 
   test('menu jest dostępne, a konfigurator wyjaśnia, że potrzebuje JS', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     for (const name of ['Usługi', 'Jak pracujemy', 'Zasady', 'Kontakt']) {
       await expect(page.locator('#menu').getByRole('link', { name })).toBeVisible();
     }
