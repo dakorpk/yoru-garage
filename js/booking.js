@@ -47,7 +47,17 @@ function dateError(date, today) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < isoDate(today)) return 'Wybierz dzisiejszą lub przyszłą datę.';
   if (date > isoDate(addDays(today, MAX_DAYS))) return 'Wybierz datę w ciągu najbliższych 3 miesięcy.';
   if (weekday(date) === 0) return 'W niedzielę warsztat jest zamknięty. Wybierz inny dzień.';
+  if (date === isoDate(today) && !SLOTS.some((s) => slotOpen(date, s, today))) return 'Dziś już nie przyjmujemy. Wybierz inny dzień.';
   return '';
+}
+
+/** Najbliższy dzień (od dziś), w którym zostaje choć jedna wolna pora. */
+export function firstOpenDay(now) {
+  for (let i = 0; i < 8; i++) {
+    const iso = isoDate(addDays(now, i));
+    if (SLOTS.some((s) => slotOpen(iso, s, now))) return iso;
+  }
+  return isoDate(now);
 }
 
 /** Pory dnia dostępne w dniu `iso` (pusta lista, gdy dzień jest niepoprawny lub zamknięty). */
@@ -66,7 +76,8 @@ export function validateStep(step, data, today) {
     if (!data.services || data.services.length === 0) errors.services = 'Wybierz przynajmniej jedną usługę.';
   }
   if (step === 2) {
-    if ((data.make || '').trim().length < 2) errors.make = 'Podaj markę i model.';
+    const make = (data.make || '').trim();
+    if (make.length < 2 || !/\p{L}/u.test(make)) errors.make = 'Podaj markę i model.';
     const year = (data.year || '').trim();
     const maxYear = today.getFullYear() + 1;
     if (year && (!/^\d{4}$/.test(year) || +year < 1950 || +year > maxYear)) {
@@ -125,7 +136,7 @@ export function initBooking(form) {
   const setDateLimits = () => {
     if (!dateInput) return;
     const now = new Date();
-    dateInput.min = isoDate(now);
+    dateInput.min = firstOpenDay(now);
     dateInput.max = isoDate(addDays(now, MAX_DAYS));
   };
   setDateLimits();
@@ -155,9 +166,11 @@ export function initBooking(form) {
   dateInput?.addEventListener('change', () => syncSlots({ announce: true }));
   dateInput?.addEventListener('input', () => syncSlots({ announce: true }));
 
+  // Dla grupy radio: pierwsza dostępna opcja (wyłączona nie przyjmie fokusu); gdy żadnej nie ma, pole daty.
   const fieldFor = (name) => {
     const el = form.elements.namedItem(name);
-    return el instanceof RadioNodeList ? el[0] : el;
+    if (!(el instanceof RadioNodeList)) return el;
+    return [...el].find((r) => !r.disabled) ?? (name === 'slot' ? dateInput : el[0]);
   };
 
   function clearErrors(fs) {

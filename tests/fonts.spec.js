@@ -6,7 +6,7 @@ const path = require('path');
 const FONTS_DIR = path.join(__dirname, '..', 'fonts');
 
 test.describe('kroje pisma z własnego serwera', () => {
-  test('strona nie łączy się z Google Fonts i wczytuje dwa lokalne pliki woff2', async ({ page }) => {
+  test('strona nie łączy się z Google Fonts i wczytuje trzy lokalne pliki woff2 (z jednoznakowym 夜)', async ({ page }) => {
     const google = [];
     const local = [];
     page.on('request', (r) => { if (/fonts\.(googleapis|gstatic)\.com/.test(r.url())) google.push(r.url()); });
@@ -14,7 +14,7 @@ test.describe('kroje pisma z własnego serwera', () => {
     await page.goto('./');
     await page.evaluate(() => document.fonts.ready);
     expect(google).toEqual([]);
-    expect(local).toEqual([200, 200]);
+    expect(local).toEqual([200, 200, 200]);
   });
 
   test('Unbounded i Inter są wczytane, także z polskimi literami', async ({ page }) => {
@@ -54,10 +54,10 @@ test.describe('kroje pisma z własnego serwera', () => {
   test('pliki fontów ważą razem najwyżej 120 KB i mają licencję OFL', async () => {
     const files = fs.readdirSync(FONTS_DIR);
     const woff2 = files.filter((f) => f.endsWith('.woff2'));
-    expect(woff2.sort()).toEqual(['inter-pl.woff2', 'unbounded-pl.woff2']);
+    expect(woff2.sort()).toEqual(['inter-pl.woff2', 'noto-sans-jp-yoru.woff2', 'unbounded-pl.woff2']);
     const total = woff2.reduce((s, f) => s + fs.statSync(path.join(FONTS_DIR, f)).size, 0);
     expect(total).toBeLessThanOrEqual(120 * 1024);
-    for (const lic of ['OFL-Inter.txt', 'OFL-Unbounded.txt']) {
+    for (const lic of ['OFL-Inter.txt', 'OFL-NotoSansJP.txt', 'OFL-Unbounded.txt']) {
       expect(files).toContain(lic);
       expect(fs.readFileSync(path.join(FONTS_DIR, lic), 'utf-8')).toContain('SIL OPEN FONT LICENSE');
     }

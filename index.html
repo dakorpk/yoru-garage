@@ -6,6 +6,18 @@
   <title>Yoru Garage — mechanika, customizacja i detailing (projekt pokazowy)</title>
   <meta name="description" content="Pokazowa strona fikcyjnego warsztatu Yoru Garage: mechanika, customizacja i detailing aut. Projekt portfolio.">
   <meta name="theme-color" content="#07060d">
+  <link rel="canonical" href="https://dakorpk.github.io/yoru-garage/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:url" content="https://dakorpk.github.io/yoru-garage/">
+  <meta property="og:title" content="Yoru Garage — mechanika, customizacja i detailing (projekt pokazowy)">
+  <meta property="og:description" content="Pokazowa strona fikcyjnego warsztatu: rysowane neonem auto, konfigurator wizyty w trzech krokach. Projekt portfolio.">
+  <meta property="og:image" content="https://dakorpk.github.io/yoru-garage/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Neonowe auto i hasło „Naprawa. Customizacja. Blask.” na czarnym tle">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/unbounded-pl.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-pl.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
@@ -48,7 +60,7 @@
 
   <main id="tresc">
     <section id="start" class="hero" aria-labelledby="hero-title">
-      <button type="button" class="motion-toggle" aria-pressed="false" data-motion-toggle><span class="motion-toggle__icon" aria-hidden="true"></span>Zatrzymaj animacje</button>
+      <button type="button" class="motion-toggle" data-motion-toggle><span class="motion-toggle__icon" aria-hidden="true"></span><span data-motion-label>Zatrzymaj animacje</span></button>
       <div class="hero__bg" aria-hidden="true">
         <svg class="hero__kanji" viewBox="0 0 200 200"><text x="100" y="172" text-anchor="middle">夜</text></svg>
         <div class="hero__floor"><div class="hero__grid"></div></div>
@@ -140,7 +152,7 @@
               <li>Zawieszenie gwintowane i geometria</li>
               <li>Felgi, opony i dystanse</li>
               <li>Spoilery, body kity, oklejanie folią</li>
-              <li>Oświetlenie wnętrza i podwozia</li>
+              <li>Nastrojowe oświetlenie wnętrza</li>
               <li>Wydech i dolot z homologacją</li>
             </ul>
           </div>
@@ -283,7 +295,7 @@
               <p class="field-error" id="err-year"></p>
             </div>
             <div class="field">
-              <label for="f-notes">Co chcesz zrobić? <span class="opt">(opcjonalnie)</span></label>
+              <label for="f-notes">Opisz problem lub pomysł <span class="opt">(opcjonalnie)</span></label>
               <textarea id="f-notes" name="notes" rows="3" placeholder="Stuki z przodu, a przy okazji korekta lakieru."></textarea>
             </div>
             <div class="booking__nav">
@@ -338,7 +350,7 @@
             <div><dt>Uwagi</dt><dd data-ticket-notes></dd></div>
             <div><dt>Termin</dt><dd data-ticket-when></dd></div>
             <div><dt>Kontakt</dt><dd data-ticket-who></dd></div>
-            <div><dt>Data</dt><dd data-ticket-issued></dd></div>
+            <div><dt>Wystawiono</dt><dd data-ticket-issued></dd></div>
           </dl>
           <div class="ticket__barcode" aria-hidden="true"></div>
           <p class="ticket__note"><strong>To projekt pokazowy — nic nie zostało wysłane ani zapisane.</strong> W prawdziwym warsztacie w tym miejscu przyszłoby potwierdzenie terminu.</p>
@@ -371,7 +383,7 @@
         <a href="https://unsplash.com/photos/WbKt-WmdMf8" rel="noopener">Lorenzo Fustaino</a>,
         <a href="https://unsplash.com/photos/rcjqo9pYMOY" rel="noopener">Zoshua Colah</a>,
         <a href="https://unsplash.com/photos/8k_T1EwTySs" rel="noopener">Zac Nielson</a>.
-        Kroje pisma: Unbounded, Inter (licencja SIL OFL 1.1).</p>
+        Kroje pisma: Unbounded, Inter, Noto Sans JP (licencja SIL OFL 1.1).</p>
     </div>
   </footer>
 

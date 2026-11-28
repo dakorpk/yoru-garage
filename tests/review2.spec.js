@@ -46,12 +46,13 @@ test.describe('drugi przegląd: ważne', () => {
     await page.goto('./');
     const sat = nextSaturday();
     const wd = nextWeekday();
-    expect(Object.keys(await validateAt(page, sat, 17, 30, 'popołudnie'))).toContain('slot');
+    // Po zamknięciu cały dzień jest niedostępny: błąd daty („Dziś już nie przyjmujemy”).
+    expect(Object.keys(await validateAt(page, sat, 17, 30, 'popołudnie'))).toContain('date');
     expect(Object.keys(await validateAt(page, sat, 13, 30, 'rano'))).toContain('slot');
     expect(await validateAt(page, sat, 12, 0, 'rano')).toEqual({});
     expect(await validateAt(page, sat, 15, 0, 'popołudnie')).toEqual({});
     expect(Object.keys(await validateAt(page, wd, 17, 30, 'popołudnie'))).toContain('slot');
-    expect(Object.keys(await validateAt(page, wd, 22, 10, 'wieczór'))).toContain('slot');
+    expect(Object.keys(await validateAt(page, wd, 22, 10, 'wieczór'))).toContain('date');
     expect(await validateAt(page, wd, 16, 0, 'popołudnie')).toEqual({});
     expect(await validateAt(page, wd, 21, 0, 'wieczór')).toEqual({});
   });
@@ -94,14 +95,13 @@ test.describe('drugi przegląd: drobne', () => {
     await page.goto('./');
     const btn = page.getByRole('button', { name: 'Zatrzymaj animacje' });
     await expect(btn).toBeVisible();
-    await expect(btn).toHaveAttribute('aria-pressed', 'false');
     await btn.click();
-    await expect(btn).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('button', { name: 'Wznów animacje' })).toBeVisible();
     const states = await page.evaluate(() => ['.hero__grid', '.car__lines', '.marquee__track']
       .map((s) => getComputedStyle(document.querySelector(s)).animationPlayState));
     expect(states).toEqual(['paused', 'paused', 'paused']);
-    await btn.click();
-    await expect(btn).toHaveAttribute('aria-pressed', 'false');
+    await page.getByRole('button', { name: 'Wznów animacje' }).click();
+    await expect(btn).toBeVisible();
   });
 
   test('przy „ogranicz ruch” przycisk zatrzymania jest ukryty (nic się nie rusza)', async ({ page }) => {

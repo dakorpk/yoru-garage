@@ -67,15 +67,19 @@ export function initMotionToggle() {
   const btn = document.querySelector('[data-motion-toggle]');
   if (!btn) return;
   const KEY = 'yoru-motion';
-  const set = (paused) => {
+  const label = btn.querySelector('[data-motion-label]');
+  let paused = false;
+  // Napis mówi, co przycisk zrobi (zamiast aria-pressed przy stałej nazwie).
+  const set = (value) => {
+    paused = value;
     document.documentElement.classList.toggle('motion-paused', paused);
-    btn.setAttribute('aria-pressed', String(paused));
+    if (label) label.textContent = paused ? 'Wznów animacje' : 'Zatrzymaj animacje';
     try { paused ? localStorage.setItem(KEY, 'paused') : localStorage.removeItem(KEY); } catch { /* tryb prywatny */ }
   };
   let saved = false;
   try { saved = localStorage.getItem(KEY) === 'paused'; } catch { /* tryb prywatny */ }
   set(saved);
-  btn.addEventListener('click', () => set(btn.getAttribute('aria-pressed') !== 'true'));
+  btn.addEventListener('click', () => set(!paused));
 }
 
 function init() {

@@ -9,6 +9,15 @@
   font-display: swap;
   unicode-range: U+20-7E, U+A0-FF, U+104-107, U+118-119, U+141-144, U+15A-15B, U+179-17C, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2190, U+2192;
 }
+/* Znak 夜 w tle hero: jednoznakowy wycinek Noto Sans JP 900 (SIL OFL 1.1), żeby nie zależeć od krojów CJK w systemie */
+@font-face {
+  font-family: 'Yoru Kanji';
+  src: url('../fonts/noto-sans-jp-yoru.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+  unicode-range: U+591C;
+}
 @font-face {
   font-family: 'Inter';
   src: url('../fonts/inter-pl.woff2') format('woff2');
@@ -219,10 +228,12 @@ p { margin: 0; }
   overflow: visible;
 }
 .hero__kanji text {
-  font: 900 190px/1 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', 'Noto Sans CJK JP', 'Meiryo', sans-serif;
-  fill: none;
+  font: 900 190px/1 'Yoru Kanji', 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', 'Noto Sans CJK JP', 'Meiryo', sans-serif;
+  /* Kontury Noto nakładają się: wypełnienie kolorem tła na wierzchu (paint-order) chowa linie wewnątrz znaku */
+  fill: var(--bg);
+  paint-order: stroke;
   stroke: rgb(34 228 255 / .32);
-  stroke-width: .8;
+  stroke-width: 1.6;
 }
 .hero__floor {
   position: absolute; left: -20%; right: -20%; bottom: 0; height: 46%;
@@ -287,7 +298,7 @@ p { margin: 0; }
 .hero__content { position: relative; container-type: inline-size; }
 .hero__content .eyebrow { margin-bottom: 14px; }
 .hero__title {
-  font: 800 min(clamp(34px, 10.5vw, 96px), 9.2cqi)/1 var(--font-display);
+  font: 800 min(clamp(34px, 10.5vw, 56px), 9.2cqi)/1 var(--font-display);
   text-transform: uppercase;
   letter-spacing: -.01em;
 }
@@ -355,10 +366,13 @@ p { margin: 0; }
 .motion-toggle:hover { color: var(--text); border-color: var(--field-line-hover); }
 .motion-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
 .motion-toggle__icon { width: 10px; height: 10px; border-inline: 3px solid currentColor; }
-.motion-toggle[aria-pressed="true"] .motion-toggle__icon {
+.motion-paused .motion-toggle__icon {
   border: 0; border-left: 10px solid currentColor; border-block: 5px solid transparent; width: 0; height: 0;
 }
 .motion-paused .hero__grid, .motion-paused .car__lines, .motion-paused .marquee__track { animation-play-state: paused !important; }
+@media (max-width: 959px) and (max-height: 560px) and (orientation: landscape) {
+  .motion-toggle { top: auto; bottom: 14px; }
+}
 
 /* ---------- Pojawianie się przy przewijaniu ---------- */
 .js .reveal {
@@ -379,7 +393,7 @@ p { margin: 0; }
 .marquee__track {
   display: flex; align-items: center; gap: 28px;
   width: max-content;
-  font: 800 clamp(32px, 9vw, 88px)/1 var(--font-display);
+  font: 800 clamp(24px, 7vw, 56px)/1 var(--font-display);
   text-transform: uppercase;
   white-space: nowrap;
   animation: marquee 28s linear infinite;
@@ -387,6 +401,8 @@ p { margin: 0; }
 .marquee__track i { font-style: normal; color: var(--magenta); font-size: .5em; }
 .marquee__track .outline { color: transparent; -webkit-text-stroke: 1.5px var(--cyan); }
 @keyframes marquee { to { transform: translateX(-50%); } }
+/* Pasek dekoracyjny nigdy większy niż H1 */
+@media (min-width: 960px) { .marquee__track { font-size: clamp(40px, 3.9vw, 56px); } }
 @supports (animation-timeline: scroll()) {
   .marquee__track {
     animation: marquee-scroll linear both;
@@ -455,7 +471,10 @@ p { margin: 0; }
   transition: transform .8s var(--ease-out);
 }
 .service:hover .service__media img { transform: scale(1.04); }
-.service h3 { font: 800 clamp(26px, 7.4vw, 40px)/1.05 var(--font-display); letter-spacing: -.01em; }
+/* H3 usług zawsze mniejsze niż H2 sekcji (≤ 0,9) */
+.service h3 { font: 800 clamp(18px, calc(5vw + 3px), 36px)/1.05 var(--font-display); letter-spacing: -.01em; }
+@media (min-width: 960px) { .service h3 { font-size: clamp(28px, 2.6vw, 40px); } }
+@media (max-width: 959px) and (max-height: 560px) and (orientation: landscape) { .service h3 { font-size: min(clamp(18px, calc(5vw + 3px), 36px), 7svh); } }
 .service p { margin-top: 12px; color: var(--text-2); max-width: 32em; }
 .service ul { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .service li { position: relative; padding-left: 22px; }
@@ -698,13 +717,6 @@ p { margin: 0; }
 }
 .ticket.is-printing { animation: print .7s var(--ease-out) both; }
 @keyframes print { from { opacity: 0; transform: translateY(-24px) scaleY(.85); transform-origin: top; } }
-.ticket::before, .ticket::after {
-  content: ""; position: absolute; left: -2px; right: -2px; height: 10px;
-  background: radial-gradient(circle at 6px 0, transparent 5px, #f4f1ff 5.5px) repeat-x;
-  background-size: 12px 10px;
-}
-.ticket::before { top: -9px; transform: scaleY(-1); }
-.ticket::after { bottom: -9px; }
 .ticket__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 2px dashed #b9b2d6; }
 .ticket__brand { font: 800 15px/1 var(--font-display); }
 .ticket__brand span { color: #c4006a; }
@@ -712,7 +724,7 @@ p { margin: 0; }
 .ticket__no strong { font: 800 15px/1 var(--font-display); color: #c4006a; letter-spacing: .04em; }
 .ticket__title { margin-top: 16px; font: 800 22px/1.1 var(--font-display); text-transform: uppercase; }
 .ticket__list { margin: 14px 0 0; display: grid; gap: 10px; }
-.ticket__list div { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 12px; padding-bottom: 10px; border-bottom: 1px solid #ddd8f0; }
+.ticket__list div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding-bottom: 10px; border-bottom: 1px solid #ddd8f0; }
 .ticket__list dt { font: 600 12px/1.6 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: #5a5478; }
 .ticket__list dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 .ticket__barcode {
@@ -835,4 +847,8 @@ html:not(.js) .nav-menu a { padding: 6px 0; border: 0; font: 600 14px/1.2 var(--
   .progress__bar { forced-color-adjust: none; background: Highlight; }
   .chip input:checked + span { outline: 3px solid Highlight; outline-offset: 2px; }
   .section__title { background: none; -webkit-text-fill-color: CanvasText; }
+  .car .car-body, .car .car-wheel, .car .car-spoiler, .car .car-window, .car .car-light { stroke: CanvasText; filter: none; }
+  .car .car-line { stroke: GrayText; }
+  .hero__kanji text { stroke: GrayText; }
+  .hero__grid { display: none; }
 }
