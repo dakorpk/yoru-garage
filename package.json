@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "description": "Pokazowa strona fikcyjnego warsztatu Yoru Garage (projekt portfolio)",
   "scripts": {
-    "test": "playwright test --grep-invert @shots",
-    "shots": "playwright test --grep @shots"
+    "test": "playwright test --grep-invert \"@shots|@live\"",
+    "shots": "playwright test --grep @shots",
+    "test:live": "playwright test --grep @live"
   },
   "type": "commonjs",
   "devDependencies": {
